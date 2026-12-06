@@ -105,10 +105,10 @@
       var o = '<li class="tstep ' + esc(t.status) + '">' +
         '<span class="node" aria-hidden="true">' + esc(String(t.n == null ? "-" : t.n)) + "</span>" +
         '<div class="tbody">' +
-        '<div class="tmeta">' +
-        '<span class="chip ' + esc(t.status) + '"><span class="dot"></span>' + esc(t.status) + "</span>" +
-        (t.waktu ? '<span class="chip netral">' + esc(t.waktu) + "</span>" : "") +
-        (t.temuan != null ? '<span class="chip netral">' + esc(t.temuan) + " temuan</span>" : "") +
+        '<div class="tmeta metaline">' +
+        '<span class="chip ' + esc(t.status) + '">' + esc(t.status) + "</span>" +
+        (t.waktu ? "<span>" + esc(t.waktu) + "</span>" : "") +
+        (t.temuan != null ? "<span>" + esc(t.temuan) + " temuan</span>" : "") +
         "</div>" +
         "<h3>" + esc(t.nama) + "</h3>" +
         '<p class="q">' + esc(t.pertanyaan) + "</p>";
@@ -134,12 +134,15 @@
       var o = '<article class="finding' + (t.status === "belum terverifikasi" ? " pending" : "") + '">' +
         "<h3>" + esc(t.judul) + "</h3>" +
         "<p>" + esc(t.ringkas) + "</p>" +
-        '<div class="fmeta">' +
-        '<span class="chip ' + esc(t.keyakinan || "netral") + '"><span class="dot"></span>' + esc(t.status) + "</span>" +
-        '<span class="chip netral">Tahap ' + esc(t.tahap) + "</span>" +
-        '<span class="chip netral">' + esc(t.tanggal) + "</span>" +
+        '<div class="fmeta metaline">' +
+        '<span class="chip ' + esc(t.keyakinan || "netral") + '">' + esc(t.status) + "</span>" +
+        "<span>Tahap " + esc(t.tahap) + "</span>" +
+        "<span>" + esc(t.tanggal) + "</span>" +
         "</div>";
-      if (t.sumber && t.sumber.length) o += '<ul class="srcs">' + daftar(t.sumber) + "</ul>";
+      if (t.sumber && t.sumber.length) {
+        o += '<details class="rincian"><summary>Sumber dan catatan (' + t.sumber.length + ")</summary><ul class=\"srcs\">" +
+          daftar(t.sumber) + "</ul></details>";
+      }
       return o + "</article>";
     }).join("");
   }
@@ -161,7 +164,7 @@
         return '<article class="finding pending"><h3>' + esc(k.klaim) + "</h3>" +
           "<p><strong>Kenapa salah:</strong> " + esc(k.kenapa) + "</p>" +
           '<p class="quiet"><strong>Yang benar:</strong> ' + esc(k.benar) + "</p>" +
-          '<div class="fmeta"><span class="chip netral">' + esc(k.tanggal) + "</span><span class=\"chip netral\">dibatalkan</span></div></article>";
+          '<div class="fmeta metaline"><span class="chip batal">dibatalkan</span><span>' + esc(k.tanggal) + "</span></div></article>";
       }).join("");
     }
     if (m.cara_update) o += "<h2>Cara situs ini diperbarui</h2><p>" + esc(m.cara_update) + "</p>";
@@ -245,7 +248,7 @@
     if (tampilTanggal !== false) {
       o += '<div class="logharihead"><h4>' + esc(tanggalPanjang(h.tanggal)) +
         ' <span class="harinama">' + esc(namaHari(h.tanggal)) + "</span></h4>" +
-        '<span class="chip netral">' + h.item.length + " catatan</span></div>";
+        '<span class="jcount">' + h.item.length + " catatan</span></div>";
     }
     if (h.meta && h.meta.rencana) o += '<p class="dayline"><b>Rencana hari itu</b> ' + esc(h.meta.rencana) + "</p>";
     if (h.meta && h.meta.hasil) o += '<p class="dayline"><b>Hasilnya</b> ' + esc(h.meta.hasil) + "</p>";
