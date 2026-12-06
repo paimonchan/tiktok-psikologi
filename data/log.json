@@ -2,7 +2,7 @@
   "satuan": "Dikelompokkan per waktu: bulan, lalu hari. Satu entri = satu perubahan yang terjadi di hari itu.",
   "aturan": "Entri dibuat hanya saat ada yang berubah: temuan baru, sumber baru, keputusan metode, koreksi, atau perubahan pikiran. Hari tanpa perubahan tidak dibuatkan catatan.",
   "kelompok": "hari",
-  "per_halaman": 20,
+  "per_halaman": 4,
   "pilihan_kelompok": {
     "hari": "per hari, cocok kalau riset jalan tiap hari",
     "minggu": "per minggu, cocok kalau riset jalan beberapa hari sekali",
