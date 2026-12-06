@@ -220,8 +220,10 @@
       var a = new Date(kunci + "T00:00:00");
       var b = new Date(a); b.setDate(a.getDate() + 6);
       var bulanA = BULAN[a.getMonth() + 1], bulanB = BULAN[b.getMonth() + 1];
-      var namaBulan = bulanA === bulanB ? bulanA : bulanA + " sampai " + bulanB;
-      return a.getDate() + " sampai " + b.getDate() + " " + namaBulan + " " + b.getFullYear();
+      var tahunA = a.getFullYear(), tahunB = b.getFullYear();
+      if (bulanA === bulanB && tahunA === tahunB) return a.getDate() + " sampai " + b.getDate() + " " + bulanA + " " + tahunA;
+      if (tahunA === tahunB) return a.getDate() + " " + bulanA + " sampai " + b.getDate() + " " + bulanB + " " + tahunA;
+      return a.getDate() + " " + bulanA + " " + tahunA + " sampai " + b.getDate() + " " + bulanB + " " + tahunB;
     }
     return tanggalPanjang(kunci) + " " + namaHari(kunci);
   }
