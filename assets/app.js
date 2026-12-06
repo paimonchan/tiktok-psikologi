@@ -21,7 +21,10 @@
     if (b) {
       b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
       b.setAttribute("aria-label", t === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap");
-      var ic = $("#icoTheme"); if (ic) ic.textContent = t === "dark" ? "☀" : "☾";
+      var ic = $("#icoTheme");
+      if (ic) ic.innerHTML = t === "dark"
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.4A7.8 7.8 0 0 1 12 4.2a7.8 7.8 0 0 1-8.5 10.2h17z"/><path d="M9.5 17.6a2.6 2.6 0 0 0 5 0"/></svg>';
     }
   }
   simpanTema(document.documentElement.getAttribute("data-theme") || "light");

@@ -1,17 +1,33 @@
 {
   "meta": {
     "judul": "Psikologi Algoritma TikTok",
-    "tagline": "Deep dive bertahap ke dua arah: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan, dan bagaimana otak kita meresponsnya.",
+    "tagline": "Riset bertahap soal psikologi algoritma TikTok: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan — dan bagaimana otak kita meresponsnya.",
     "status": "Tahap 1 sedang berjalan",
     "diperbarui": "15 Nov 2026",
     "pemilik": "ELITE.MIKO & Paimon",
     "cara_update": "Kirim temuan, tautan, atau koreksi lewat Telegram. Isi situs ini dibaca dari data/*.json, jadi menambah temuan tidak perlu menyentuh halaman."
   },
   "stat": [
-    { "label": "Tahap riset", "nilai": "6", "catatan": "1 berjalan · 1 selesai" },
-    { "label": "Temuan tercatat", "nilai": "6", "catatan": "semua bertaut sumber" },
-    { "label": "Belum terverifikasi", "nilai": "2", "catatan": "ditandai, tidak disembunyikan" },
-    { "label": "Koreksi terbuka", "nilai": "3", "catatan": "klaim lama yang dibatalkan data" }
+    {
+      "label": "Tahap riset",
+      "nilai": "6",
+      "catatan": "1 berjalan · 1 selesai · 4 direncanakan"
+    },
+    {
+      "label": "Temuan tercatat",
+      "nilai": "6",
+      "catatan": "semua bertaut sumber"
+    },
+    {
+      "label": "Belum terverifikasi",
+      "nilai": "2",
+      "catatan": "ditandai, tidak disembunyikan"
+    },
+    {
+      "label": "Koreksi terbuka",
+      "nilai": "3",
+      "catatan": "klaim lama yang dibatalkan data"
+    }
   ],
   "tahapan": [
     {
