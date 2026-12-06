@@ -1,26 +1,7 @@
 {
-  "satuan": "Dikelompokkan per waktu: bulan, lalu hari. Satu entri = satu perubahan yang terjadi di hari itu.",
-  "aturan": "Entri dibuat hanya saat ada yang berubah: temuan baru, sumber baru, keputusan metode, koreksi, atau perubahan pikiran. Hari tanpa perubahan tidak dibuatkan catatan.",
-  "kelompok": "hari",
-  "per_halaman": 20,
-  "pilihan_kelompok": {
-    "hari": "per hari, cocok kalau riset jalan tiap hari",
-    "minggu": "per minggu, cocok kalau riset jalan beberapa hari sekali",
-    "bulan": "per bulan, cocok kalau entrinya sudah padat"
-  },
-  "cara_pengelompokan": "Satuan pengelompokan diatur dari data (hari, minggu, atau bulan) dan bisa diganti kapan saja mengikuti irama risetnya. Isi catatan lama tetap utuh saat satuannya diganti, hanya cara menampilkannya yang berubah.",
-  "hari": [
-    {
-      "tanggal": "2026-12-06",
-      "rencana": "Menyiapkan rumah riset: struktur halaman, aturan sumber, dan cara mencatat perubahan.",
-      "hasil": "Situs live dengan 5 halaman. Aturan keyakinan dipakai, log bertanggal dibuka, dan 4 perubahan pikiran yang lebih tua ikut dicatat supaya jejaknya tidak hilang."
-    },
-    {
-      "tanggal": "2026-11-14",
-      "rencana": "Memisahkan angka organik dari angka promosi, dan mencari pemicu sebenarnya dari penandaan video di akun jangkauan kecil.",
-      "hasil": "Empat kesimpulan lama dibatalkan atau diperbaiki. Baseline organik berubah dari 49.200 views jadi sekitar 13.200, dan pemicu penandaan berpindah dari kata di judul ke unsur visual."
-    }
-  ],
+  "satuan": "Riwayat per hari. Satu entri = satu hal yang diriset atau dicatat di hari itu.",
+  "aturan": "Entri ditulis apa adanya saat hari berjalan. Tidak ada kolom rencana dan hasil, tidak ada status. Hari tanpa catatan tidak dibuatkan entri.",
+  "cara_menambah": "Entri baru cukup ditambahkan ke daftar catatan dengan tanggal ISO. Halaman Log menaruh yang terbaru di paling atas dan menandai hari ini.",
   "catatan": [
     {
       "tanggal": "2026-12-06",

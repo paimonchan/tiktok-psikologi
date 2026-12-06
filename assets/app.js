@@ -355,150 +355,57 @@
     });
   }
 
-  /* ---------- render: daftar catatan (mode tinjau) ----------
-     Daftar per tanggal. Rentang pengelompokan dan penyaring jenis bisa diganti
-     langsung di halaman tanpa memuat ulang. */
-  var MODE_LOG = "hari";
-  var SARING_LOG = "semua";
-  function badgeJenis(jenis) {
-    var kls = KELAS_JENIS[jenis] || "netral";
-    return '<span class="jbadge ' + esc(kls) + '">' + esc(jenis) + "</span>";
+  /* ---------- render: riwayat harian (halaman Log) ----------
+     Apa adanya: satu bagian per hari, terbaru di atas, tanpa penyaring,
+     tanpa hitungan, tanpa lipatan. Kalau hari ini sudah ada catatan, bagian
+     itu yang paling atas; kalau belum, ada satu baris penanda di atas. */
+  function duaAngka(n) { return (n < 10 ? "0" : "") + n; }
+  function hariIni() {
+    var n = new Date();
+    return n.getFullYear() + "-" + duaAngka(n.getMonth() + 1) + "-" + duaAngka(n.getDate());
   }
-  function barisLog(e) {
-    var kls = KELAS_JENIS[e.jenis] || "netral";
-    return '<details class="catat ' + esc(kls) + '">' +
-      "<summary>" + badgeJenis(e.jenis) +
-      '<span class="jtitle">' + esc(e.judul) + "</span>" +
-      '<span class="jchev" aria-hidden="true"></span></summary>' +
-      '<div class="jbody"><p>' + esc(e.isi) + "</p>" +
+  function catatanBaris(e) {
+    var label = e.jenis === "perubahan pikiran" || e.jenis === "koreksi" ? e.jenis : "";
+    return '<article class="noteitem">' +
+      (label ? '<p class="notelabel">' + esc(label) + "</p>" : "") +
+      "<h3>" + esc(e.judul) + "</h3>" +
+      "<p>" + esc(e.isi) + "</p>" +
       (e.sebelum || e.sesudah
         ? '<div class="duaarah">' +
           '<div class="arah"><b>Sebelum</b><p>' + esc(e.sebelum || "") + "</p></div>" +
           '<div class="arah sesudah"><b>Sesudah</b><p>' + esc(e.sesudah || "") + "</p></div>" +
           "</div>"
         : "") +
-      '<p class="jmeta">' + esc(tanggalPanjang(e.tanggal)) + (e.tahap != null ? ", Tahap " + esc(e.tahap) : "") + "</p></div></details>";
-  }
-  function catatanHari(meta) {
-    if (!meta || (!meta.rencana && !meta.hasil)) return "";
-    return '<div class="harinote">' +
-      (meta.rencana ? '<p><span class="nlabel">Rencana</span><span class="ntext">' + esc(meta.rencana) + "</span></p>" : "") +
-      (meta.hasil ? '<p><span class="nlabel">Hasil</span><span class="ntext">' + esc(meta.hasil) + "</span></p>" : "") + "</div>";
-  }
-  function kartuHari(h, pakaiHitung) {
-    return '<section class="grup harian"><header class="gruphead"><h2>' +
-      esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h2>" +
-      (pakaiHitung ? '<span class="jcount">' + h.item.length + " catatan</span>" : "") +
-      "</header>" + catatanHari(h.meta) +
-      '<div class="rows">' + h.item.map(barisLog).join("") + "</div></section>";
-  }
-  function subHari(h, pakaiHitung) {
-    return '<section class="haribaris"><div class="harihead"><h3>' +
-      esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h3>" +
-      (pakaiHitung ? '<span class="jcount">' + h.item.length + " catatan</span>" : "") +
-      "</div>" + catatanHari(h.meta) +
-      '<div class="rows">' + h.item.map(barisLog).join("") + "</div></section>";
+      "</article>";
   }
   function renderLogList(el, d) {
     var semua = (d && d.catatan) || [];
     if (!semua.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
-    var info = {};
-    (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
-    var perHalaman = d.per_halaman || 20;
-    var halamanKe = 1;
-    var hm = String(location.search).match(/[?&]hal=(\d+)/);
-    if (hm) halamanKe = Math.max(1, parseInt(hm[1], 10));
-    MODE_LOG = d.kelompok === "minggu" || d.kelompok === "bulan" ? d.kelompok : "hari";
-
-    var hitung = {};
-    semua.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
-    var jmlHari = susunPeriode(semua, "hari", info).reduce(function (n, p) { return n + p.hari.length; }, 0);
-
-    function gambar() {
-      var tersaring = SARING_LOG === "semua" ? semua : semua.filter(function (e) { return e.jenis === SARING_LOG; });
-      var jmlHalaman = Math.max(1, Math.ceil(tersaring.length / perHalaman));
-      if (halamanKe > jmlHalaman) halamanKe = jmlHalaman;
-      var mulai = (halamanKe - 1) * perHalaman;
-      var periode = susunPeriode(tersaring.slice(mulai, mulai + perHalaman), MODE_LOG, info);
-      var jenisAda = ["semua"].concat(Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; }));
-
-      var statHtml = '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari +
-        "</b> hari tercatat, <b>" + (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>";
-      var alat = '<div class="logbar">' +
-        '<div class="logbar-atas">' + statHtml +
-        '<div class="alataksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
-        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
-        '<button type="button" class="alatbtn lipat" data-lipat="1" aria-expanded="false" aria-controls="logAlat">Ubah tampilan</button>' +
-        "</div>" +
-        '<div class="logalat" id="logAlat">' +
-        '<p class="logstat dalam">' + semua.length + " catatan, " + jmlHari + " hari tercatat, " +
-        (hitung["perubahan pikiran"] || 0) + " perubahan pikiran</p>" +
-        '<div class="alatblok"><span class="alatlabel">Rentang</span><div class="segment">' +
-        ["hari", "minggu", "bulan"].map(function (m) {
-          return '<button type="button" data-mode="' + m + '"' + (MODE_LOG === m ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(LABEL_KELOMPOK[m]) + "</button>";
-        }).join("") + "</div></div>" +
-        '<div class="alatblok"><span class="alatlabel">Jenis</span><div class="segment">' +
-        jenisAda.map(function (k) {
-          return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(k) + "</button>";
-        }).join("") + "</div></div>" +
-        "</div></div>";
-
-      var isi = "";
-      if (!periode.length) isi = '<p class="quiet">Tidak ada catatan untuk saringan ini.</p>';
-      else if (MODE_LOG === "hari") {
-        var bulanTerakhir = "";
-        isi = periode.map(function (p) {
-          var h = p.hari[0];
-          var b = h.tanggal.slice(0, 7);
-          var kepala = "";
-          if (b !== bulanTerakhir) { kepala = '<div class="bulandiv"><span>' + esc(labelPeriode(b, "bulan")) + "</span></div>"; bulanTerakhir = b; }
-          return kepala + kartuHari(h, true);
-        }).join("");
-      } else {
-        isi = periode.map(function (p) {
-          var jml = p.hari.reduce(function (n, h) { return n + h.item.length; }, 0);
-          var banyakHari = p.hari.length > 1;
-          return '<section class="grup"><header class="gruphead"><h2>' + esc(p.label) + "</h2>" +
-            '<span class="jcount">' + jml + " catatan, " + p.hari.length + " hari</span></header>" +
-            p.hari.map(function (h) { return subHari(h, banyakHari); }).join("") + "</section>";
-        }).join("");
-      }
-
-      var kaki = "";
-      if (jmlHalaman > 1) {
-        var tombol = [];
-        for (var n = 1; n <= jmlHalaman; n++) {
-          tombol.push('<button type="button" data-hal="' + n + '"' + (n === halamanKe ? ' class="aktif" aria-current="true"' : "") + ">" + n + "</button>");
-        }
-        kaki = '<nav class="halaman"><span class="halamaninfo">Menampilkan ' + (mulai + 1) + " sampai " +
-          Math.min(mulai + perHalaman, tersaring.length) + " dari " + tersaring.length + " catatan</span>" +
-          '<span class="halamannav">' + tombol.join("") + "</span></nav>";
-      }
-      el.innerHTML = alat + isi + kaki;
-    }
-
-    el.addEventListener("click", function (ev) {
-      var b = ev.target.closest ? ev.target.closest("button") : null;
-      if (!b) return;
-      var mode = b.getAttribute("data-mode"), saring = b.getAttribute("data-saring"),
-          hal = b.getAttribute("data-hal"), buka = b.getAttribute("data-buka"), lipat = b.getAttribute("data-lipat");
-      if (lipat) {
-        var kotak = el.querySelector("#logAlat");
-        if (kotak) {
-          var terbuka = kotak.classList.toggle("buka");
-          b.setAttribute("aria-expanded", terbuka ? "true" : "false");
-        }
-        return;
-      }
-      if (mode) { MODE_LOG = mode; halamanKe = 1; gambar(); }
-      else if (saring) { SARING_LOG = saring; halamanKe = 1; gambar(); }
-      else if (hal) { halamanKe = parseInt(hal, 10); gambar(); var g = el.querySelector(".grup"); if (g) g.scrollIntoView({ block: "start" }); }
-      else if (buka !== null) {
-        var semuaCatat = el.querySelectorAll(".catat");
-        for (var i = 0; i < semuaCatat.length; i++) semuaCatat[i].open = buka === "1";
-      }
+    var ini = hariIni();
+    var urut = semua.slice().sort(function (a, b) {
+      return a.tanggal < b.tanggal ? 1 : a.tanggal > b.tanggal ? -1 : 0;
     });
-    gambar();
+    var periode = susunPeriode(urut, "hari", {});
+    var isi = "";
+    if (!urut.some(function (e) { return e.tanggal === ini; })) {
+      isi += '<section class="harian kosong"><p class="quiet">Hari ini belum ada catatan. Riwayat terakhir ada di bawah.</p></section>';
+    }
+    var bulanTerakhir = "";
+    isi += periode.map(function (p) {
+      var h = p.hari[0];
+      var kepalaBulan = "";
+      var b = h.tanggal.slice(0, 7);
+      if (b !== bulanTerakhir) {
+        kepalaBulan = '<div class="bulandiv"><span>' + esc(labelPeriode(b, "bulan")) + "</span></div>";
+        bulanTerakhir = b;
+      }
+      return kepalaBulan + '<section class="harian' + (h.tanggal === ini ? " ini" : "") + '">' +
+        '<header class="harianhead"><h2>' + esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h2>" +
+        (h.tanggal === ini ? '<span class="haritag">hari ini</span>' : "") + "</header>" +
+        '<div class="notes">' + h.item.map(catatanBaris).join("") + "</div></section>";
+    }).join("");
+    el.innerHTML = '<p class="loginfo">' + urut.length + " catatan di " + periode.length +
+      " hari. Terbaru di atas, hari ini paling atas.</p>" + isi;
   }
 
   /* ---------- jalankan per halaman ---------- */
