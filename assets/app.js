@@ -183,34 +183,93 @@
   }
 
 
-  /* ---------- render: log bertanggal ---------- */
+  /* ---------- render: log bertanggal ----------
+     Pengelompokan mengikuti data: per hari, per minggu, atau per bulan.
+     Di dalam tiap kelompok tetap ada blok hari (rencana dan hasil harian). */
   var BULAN = { 1: "Januari", 2: "Februari", 3: "Maret", 4: "April", 5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus", 9: "September", 10: "Oktober", 11: "November", 12: "Desember" };
+  var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   var KELAS_JENIS = { "perubahan pikiran": "berjalan", "koreksi": "sebagian", "temuan baru": "kuat", "sumber baru": "netral", "keputusan": "rencana" };
+  var LABEL_KELOMPOK = { hari: "per hari", minggu: "per minggu", bulan: "per bulan" };
+
+  function dua(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDari(d) { return d.getFullYear() + "-" + dua(d.getMonth() + 1) + "-" + dua(d.getDate()); }
   function tanggalPanjang(iso) {
     var p = String(iso || "").split("-");
     if (p.length !== 3) return iso || "";
     return parseInt(p[2], 10) + " " + (BULAN[parseInt(p[1], 10)] || p[1]) + " " + p[0];
   }
+  function namaHari(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return "";
+    return HARI[new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)).getDay()] || "";
+  }
+  function kunciPeriode(iso, mode) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return iso || "";
+    if (mode === "bulan") return p[0] + "-" + p[1];
+    if (mode === "minggu") {
+      var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      return isoDari(d);
+    }
+    return iso;
+  }
+  function labelPeriode(kunci, mode) {
+    if (mode === "bulan") return (BULAN[parseInt(kunci.slice(5, 7), 10)] || kunci.slice(5, 7)) + " " + kunci.slice(0, 4);
+    if (mode === "minggu") {
+      var a = new Date(kunci + "T00:00:00");
+      var b = new Date(a); b.setDate(a.getDate() + 6);
+      var bulanA = BULAN[a.getMonth() + 1], bulanB = BULAN[b.getMonth() + 1];
+      var namaBulan = bulanA === bulanB ? bulanA : bulanA + " sampai " + bulanB;
+      return a.getDate() + " sampai " + b.getDate() + " " + namaBulan + " " + b.getFullYear();
+    }
+    return tanggalPanjang(kunci) + " " + namaHari(kunci);
+  }
   function entriLog(e) {
     var kls = KELAS_JENIS[e.jenis] || "netral";
-    var o = '<article class="logitem ' + esc(kls) + '">' +
-      '<div class="logmeta"><time datetime="' + esc(e.tanggal) + '">' + esc(tanggalPanjang(e.tanggal)) + "</time>" +
+    return '<article class="logitem ' + esc(kls) + '">' +
+      '<div class="logmeta">' +
       '<span class="chip ' + esc(kls) + '"><span class="dot"></span>' + esc(e.jenis) + "</span>" +
-      (e.tahap != null ? '<span class="chip netral">Tahap ' + esc(e.tahap) + "</span>" : "") + "</div>" +
-      "<h4>" + esc(e.judul) + "</h4><p>" + esc(e.isi) + "</p>";
-    if (e.sebelum || e.sesudah) {
-      o += '<div class="ubah">' +
-        (e.sebelum ? "<p><b>Sebelum:</b> " + esc(e.sebelum) + "</p>" : "") +
-        (e.sesudah ? "<p><b>Sesudah:</b> " + esc(e.sesudah) + "</p>" : "") + "</div>";
+      '<time datetime="' + esc(e.tanggal) + '">' + esc(tanggalPanjang(e.tanggal)) + "</time>" +
+      (e.tahap != null ? '<span class="chip netral">Tahap ' + esc(e.tahap) + "</span>" : "") +
+      "</div><h4>" + esc(e.judul) + "</h4><p>" + esc(e.isi) + "</p>" +
+      (e.sebelum || e.sesudah
+        ? '<div class="ubah">' + (e.sebelum ? "<p><b>Sebelum:</b> " + esc(e.sebelum) + "</p>" : "") +
+          (e.sesudah ? "<p><b>Sesudah:</b> " + esc(e.sesudah) + "</p>" : "") + "</div>"
+        : "");
+  }
+  function blokHari(h, tampilTanggal) {
+    var o = '<section class="loghari" id="log-' + esc(h.tanggal) + '">';
+    if (tampilTanggal !== false) {
+      o += '<div class="logharihead"><h4>' + esc(tanggalPanjang(h.tanggal)) +
+        ' <span class="harinama">' + esc(namaHari(h.tanggal)) + "</span></h4>" +
+        '<span class="chip netral">' + h.item.length + " catatan</span></div>";
     }
-    return o + "</article>";
+    if (h.meta && h.meta.rencana) o += '<p class="dayline"><b>Rencana hari itu</b> ' + esc(h.meta.rencana) + "</p>";
+    if (h.meta && h.meta.hasil) o += '<p class="dayline"><b>Hasilnya</b> ' + esc(h.meta.hasil) + "</p>";
+    return o + '<div class="loglist">' + h.item.map(entriLog).join("") + "</div></section>";
+  }
+  function susunPeriode(arr, mode, info) {
+    var periode = [];
+    arr.forEach(function (e) {
+      var kunci = kunciPeriode(e.tanggal, mode);
+      var p = periode.filter(function (x) { return x.kunci === kunci; })[0];
+      if (!p) { p = { kunci: kunci, label: labelPeriode(kunci, mode), hari: [] }; periode.push(p); }
+      var h = p.hari.filter(function (x) { return x.tanggal === e.tanggal; })[0];
+      if (!h) { h = { tanggal: e.tanggal, meta: info[e.tanggal] || {}, item: [] }; p.hari.push(h); }
+      h.item.push(e);
+    });
+    return periode;
   }
   function renderLog(el, d, batas, ringkas) {
-    var arr = (d && d.catatan ? d.catatan : []).slice(0, batas || 999);
-    if (!arr.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
+    var semua = (d && d.catatan ? d.catatan : []);
+    if (!semua.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
+    var mode = d.kelompok === "minggu" || d.kelompok === "bulan" ? d.kelompok : "hari";
+    var info = {};
+    (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
+
     if (ringkas) {
-      /* versi beranda: satu baris per catatan, rinciannya di halaman Timeline */
-      el.innerHTML = '<ul class="logringkas">' + arr.map(function (e) {
+      el.innerHTML = '<ul class="logringkas">' + semua.slice(0, batas || 3).map(function (e) {
         var kls = KELAS_JENIS[e.jenis] || "netral";
         return '<li><time datetime="' + esc(e.tanggal) + '">' + esc(tanggalPanjang(e.tanggal)) + "</time>" +
           '<span class="ljudul">' + esc(e.judul) + "</span>" +
@@ -218,65 +277,69 @@
       }).join("") + "</ul>";
       return;
     }
-    if (el.getAttribute("data-aturan") !== "off" && d.aturan) {
-      el.innerHTML = '<p class="quiet">' + esc(d.aturan) + "</p>";
-    }
-    var info = {};
-    (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
-    var grup = [];
-    arr.forEach(function (e) {
-      var b = String(e.tanggal || "").slice(0, 7);
-      var g = grup.filter(function (x) { return x.bulan === b; })[0];
-      if (!g) { grup.push({ bulan: b, hari: [] }); g = grup[grup.length - 1]; }
-      var h = g.hari.filter(function (x) { return x.tanggal === e.tanggal; })[0];
-      if (!h) { h = { tanggal: e.tanggal, item: [] }; g.hari.push(h); }
-      h.item.push(e);
-    });
-    el.innerHTML += grup.map(function (g) {
-      var nama = BULAN[parseInt(g.bulan.slice(5, 7), 10)] || g.bulan.slice(5, 7);
-      return '<section class="logbulan"><h3>' + esc(nama + " " + g.bulan.slice(0, 4)) + "</h3>" +
-        g.hari.map(function (h) {
-          var meta = info[h.tanggal] || {};
-          return '<section class="loghari" id="log-' + esc(h.tanggal) + '">' +
-            '<div class="logharihead">' +
-            '<h4>' + esc(tanggalPanjang(h.tanggal)) + ' <span class="harinama">' + esc(namaHari(h.tanggal)) + "</span></h4>" +
-            '<span class="chip netral">' + h.item.length + " catatan</span></div>" +
-            (meta.rencana ? '<p class="dayline"><b>Rencana hari itu</b> ' + esc(meta.rencana) + "</p>" : "") +
-            (meta.hasil ? '<p class="dayline"><b>Hasilnya</b> ' + esc(meta.hasil) + "</p>" : "") +
-            '<div class="loglist">' + h.item.map(entriLog).join("") + "</div></section>";
-        }).join("") + "</section>";
+
+    var perHalaman = batas || d.per_halaman || 20;
+    var halamanKe = 1;
+    var m = String(location.search).match(/[?&]hal=(\d+)/);
+    if (m) halamanKe = Math.max(1, parseInt(m[1], 10));
+    var jumlahHalaman = Math.max(1, Math.ceil(semua.length / perHalaman));
+    if (halamanKe > jumlahHalaman) halamanKe = jumlahHalaman;
+    var mulai = (halamanKe - 1) * perHalaman;
+    var potong = semua.slice(mulai, mulai + perHalaman);
+
+    var o = "";
+    if (d.aturan) o += '<p class="quiet">' + esc(d.aturan) + "</p>";
+    o += susunPeriode(potong, mode, info).map(function (p) {
+      var isi = p.hari.map(function (h) { return blokHari(h, mode === "hari" ? false : true); }).join("");
+      if (mode === "hari") {
+        return '<section class="logbulan"><h3>' + esc(labelPeriode(p.kunci.slice(0, 7), "bulan")) + "</h3>" + isi + "</section>";
+      }
+      return '<section class="logperiode"><h3>' + esc(p.label) + "</h3>" + isi + "</section>";
     }).join("");
+
+    if (jumlahHalaman > 1) {
+      var tautan = [];
+      for (var n = 1; n <= jumlahHalaman; n++) {
+        tautan.push(n === halamanKe
+          ? '<span class="halamankini" aria-current="page">' + n + "</span>"
+          : '<a href="log.html?hal=' + n + '">' + n + "</a>");
+      }
+      o += '<nav class="halaman" aria-label="Halaman catatan"><span class="halamaninfo">Catatan ' +
+        (mulai + 1) + " sampai " + Math.min(mulai + perHalaman, semua.length) + " dari " + semua.length + "</span>" +
+        '<span class="halamannav">' + tautan.join("") + "</span></nav>";
+    }
+    el.innerHTML = o;
     var kartu = document.querySelector('.stat[data-dari="log"]');
     if (kartu) {
-      var b = kartu.querySelector("b");
-      var kat = kartu.querySelector("em");
-      if (b) b.textContent = arr.length;
-      if (kat) kat.textContent = grup.reduce(function (n, g) { return n + g.hari.length; }, 0) + " hari tercatat";
+      var b = kartu.querySelector("b"), kat = kartu.querySelector("em");
+      if (b) b.textContent = semua.length;
+      if (kat) kat.textContent = susunPeriode(semua, "hari", info).reduce(function (n, p) { return n + p.hari.length; }, 0) + " hari tercatat";
     }
   }
-  function namaHari(iso) {
-    var p = String(iso || "").split("-");
-    if (p.length !== 3) return "";
-    var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
-    return HARI[d.getDay()] || "";
-  }
   function renderLogRail(el, d) {
-    var arr = (d && d.catatan) || [];
+    var semua = (d && d.catatan) || [];
+    var mode = d.kelompok === "minggu" || d.kelompok === "bulan" ? d.kelompok : "hari";
+    var info = {};
+    (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
     var hitung = {};
-    arr.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
+    semua.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
     var urut = Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; });
-    var hari = [];
-    arr.forEach(function (e) { if (!hari.filter(function (x) { return x === e.tanggal; }).length) hari.push(e.tanggal); });
+    var perHalaman = d.per_halaman || 20;
+    var halamanKe = 1;
+    var m = String(location.search).match(/[?&]hal=(\d+)/);
+    if (m) halamanKe = Math.max(1, parseInt(m[1], 10));
+    var mulai = (halamanKe - 1) * perHalaman;
+    var periode = susunPeriode(semua.slice(mulai, mulai + perHalaman), mode, info);
     var o = '<div class="card"><h3>Isi catatan</h3><ul class="kv">' +
-      '<li><b>' + arr.length + '</b><span>catatan total</span></li>' +
+      "<li><b>" + semua.length + "</b><span>catatan total</span></li>" +
       urut.map(function (k) { return "<li><b>" + hitung[k] + "</b><span>" + esc(k) + "</span></li>"; }).join("") +
       "</ul></div>";
-    o += '<div class="card"><h3>Lompat ke hari</h3><ul class="kv">' +
-      hari.map(function (t) {
-        return '<li><a href="#log-' + esc(t) + '" data-jump="log-' + esc(t) + '">' + esc(tanggalPanjang(t)) + " (" + esc(namaHari(t)) + ")</a></li>";
+    o += '<div class="card"><h3>Lompat ke ' + esc(mode) + '</h3><ul class="kv">' +
+      periode.map(function (p) {
+        return '<li><a href="#log-' + esc(p.hari[0].tanggal) + '" data-jump="log-' + esc(p.hari[0].tanggal) + '">' + esc(p.label) + "</a></li>";
       }).join("") + "</ul></div>";
-    o += '<div class="card"><h3>Satuan waktu</h3><p class="quiet">' + esc(d.satuan || "") + "</p></div>";
+    o += '<div class="card"><h3>Satuan pengelompokan</h3><p class="quiet"><b>' + esc(LABEL_KELOMPOK[mode]) + "</b></p>" +
+      '<p class="quiet">' + esc(d.cara_pengelompokan || "") + "</p></div>";
     el.innerHTML = o;
     el.addEventListener("click", function (ev) {
       var a = ev.target.closest ? ev.target.closest("a[data-jump]") : null;
@@ -286,7 +349,6 @@
       if (t) t.scrollIntoView({ block: "start" });
     });
   }
-
   /* ---------- jalankan per halaman ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var urlMeta = (document.body.getAttribute("data-base") || "") + "data/riset.json";
