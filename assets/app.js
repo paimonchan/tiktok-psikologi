@@ -419,14 +419,17 @@
       var periode = susunPeriode(tersaring.slice(mulai, mulai + perHalaman), MODE_LOG, info);
       var jenisAda = ["semua"].concat(Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; }));
 
+      var statHtml = '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari +
+        "</b> hari tercatat, <b>" + (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>";
       var alat = '<div class="logbar">' +
-        '<div class="logbar-atas">' +
-        '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari + "</b> hari tercatat, <b>" +
-        (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>" +
-        '<button type="button" class="alatbtn lipat" data-lipat="1" aria-expanded="false" aria-controls="logAlat">' +
-        "Ubah tampilan: " + esc(LABEL_KELOMPOK[MODE_LOG]) + ", " + esc(SARING_LOG) + "</button>" +
+        '<div class="logbar-atas">' + statHtml +
+        '<div class="alataksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
+        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
+        '<button type="button" class="alatbtn lipat" data-lipat="1" aria-expanded="false" aria-controls="logAlat">Ubah tampilan</button>' +
         "</div>" +
         '<div class="logalat" id="logAlat">' +
+        '<p class="logstat dalam">' + semua.length + " catatan, " + jmlHari + " hari tercatat, " +
+        (hitung["perubahan pikiran"] || 0) + " perubahan pikiran</p>" +
         '<div class="alatblok"><span class="alatlabel">Rentang</span><div class="segment">' +
         ["hari", "minggu", "bulan"].map(function (m) {
           return '<button type="button" data-mode="' + m + '"' + (MODE_LOG === m ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(LABEL_KELOMPOK[m]) + "</button>";
@@ -435,8 +438,6 @@
         jenisAda.map(function (k) {
           return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(k) + "</button>";
         }).join("") + "</div></div>" +
-        '<div class="alatblok aksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
-        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
         "</div></div>";
 
       var isi = "";

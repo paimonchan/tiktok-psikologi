@@ -374,8 +374,10 @@ details.fold > .prose p:first-child { margin-top: 0; }
 .logbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; align-items: center;
   padding: .2rem 0 .9rem; border-bottom: 1px solid var(--border-soft); margin-bottom: 1.1rem; }
 .logbar-atas { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; justify-content: space-between; min-width: 0; }
+.alataksi { display: inline-flex; align-items: center; gap: .9rem; }
 .logstat { font: 500 .88rem/1.5 var(--mono); color: var(--text-soft); }
 .logstat b { color: var(--text); font-weight: 600; }
+.logstat.dalam { display: none; }
 .logalat { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: center; min-width: 0; }
 .alatblok { display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 .alatblok + .alatblok { padding-left: 1.1rem; border-left: 1px solid var(--border-soft); }
@@ -452,13 +454,11 @@ details.fold > .prose p:first-child { margin-top: 0; }
 }
 
 /* ---------- aturan responsif halaman log (ditaruh paling akhir supaya menang cascade) ---------- */
-/* di desktop bar ini menempel di bawah header */
-@media (min-width: 901px) {
-  .logbar { position: sticky; top: 58px; z-index: 30; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: saturate(140%) blur(8px); }
-}
 @media (max-width: 900px) {
   /* di HP alat saring dilipat dulu supaya daftar catatan tetap jadi yang utama */
   .alatbtn.lipat { display: inline-flex; }
+  .logstat { display: none; }
+  .logstat.dalam { display: block; }
   .logalat { display: none; }
   .logalat.buka { display: flex; flex-direction: column; align-items: stretch; gap: .6rem; padding-top: .3rem; }
   .alatblok { flex-direction: column; align-items: flex-start; gap: .25rem; }
