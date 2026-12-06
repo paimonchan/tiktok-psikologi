@@ -1,9 +1,35 @@
 {
-  "aturan": "Catatan ditulis hanya saat ada yang berubah: temuan baru, sumber baru, keputusan metode, atau perubahan pikiran. Hari yang tidak ada perubahan tidak dibuatkan entri.",
-  "satuan": "Tanggal (per entri, bukan per hari, per minggu, atau per bulan)",
+  "satuan": "Dikelompokkan per waktu: bulan, lalu hari. Satu entri = satu perubahan yang terjadi di hari itu.",
+  "aturan": "Entri dibuat hanya saat ada yang berubah: temuan baru, sumber baru, keputusan metode, koreksi, atau perubahan pikiran. Hari tanpa perubahan tidak dibuatkan catatan.",
+  "hari": [
+    {
+      "tanggal": "2026-12-06",
+      "rencana": "Menyiapkan rumah riset: struktur halaman, aturan sumber, dan cara mencatat perubahan.",
+      "hasil": "Situs live dengan 5 halaman. Aturan keyakinan dipakai, log bertanggal dibuka, dan 4 perubahan pikiran yang lebih tua ikut dicatat supaya jejaknya tidak hilang."
+    },
+    {
+      "tanggal": "2026-11-14",
+      "rencana": "Memisahkan angka organik dari angka promosi, dan mencari pemicu sebenarnya dari penandaan video di akun jangkauan kecil.",
+      "hasil": "Empat kesimpulan lama dibatalkan atau diperbaiki. Baseline organik berubah dari 49.200 views jadi sekitar 13.200, dan pemicu penandaan berpindah dari kata di judul ke unsur visual."
+    }
+  ],
   "catatan": [
     {
-      "tanggal": "2026-11-17",
+      "tanggal": "2026-12-06",
+      "jenis": "keputusan",
+      "tahap": 0,
+      "judul": "Situs riset dibuka, Tahap 0 selesai",
+      "isi": "Fondasi metode ditetapkan: sumber primer lebih dulu, empat tingkat keyakinan, dan catatan koreksi terbuka. Tahap 1 (psikologi penonton) dibuka."
+    },
+    {
+      "tanggal": "2026-12-06",
+      "jenis": "sumber baru",
+      "tahap": 0,
+      "judul": "Empat paper ByteDance diverifikasi bisa dibuka",
+      "isi": "HLLM (2409.12740), LONGER (2505.04421), Interest Clock (2404.19357), dan X-Rec (2609.29180) masuk daftar sumber setelah tautannya diperiksa satu per satu."
+    },
+    {
+      "tanggal": "2026-11-14",
       "jenis": "perubahan pikiran",
       "tahap": 1,
       "judul": "Kolam trafik bertingkat ditandai dibantah",
@@ -12,7 +38,7 @@
       "sesudah": "Ditandai dibantah karena tidak ada sumber primer. Yang terlihat di paper: satu sistem prediksi multi tujuan yang menilai setiap kandidat konten."
     },
     {
-      "tanggal": "2026-11-17",
+      "tanggal": "2026-11-14",
       "jenis": "koreksi",
       "tahap": 1,
       "judul": "Jarak unggah 64 detik tidak membuktikan apa pun",
@@ -21,7 +47,7 @@
       "sesudah": "Contoh ini dibatalkan. Sinyal repetisi (same_author_seen, same_tag_today) tetap ada di dokumen internal, tapi harus diuji dengan jarak terbit yang benar."
     },
     {
-      "tanggal": "2026-11-17",
+      "tanggal": "2026-11-14",
       "jenis": "perubahan pikiran",
       "tahap": 1,
       "judul": "Angka 49,2K bukan capaian organik",
@@ -30,27 +56,13 @@
       "sesudah": "Sekitar 73% views dan 94% follower baru datang dari promosi berbayar. Baseline organik sekitar 13.200 views dan 100 follower."
     },
     {
-      "tanggal": "2026-11-17",
+      "tanggal": "2026-11-14",
       "jenis": "perubahan pikiran",
       "tahap": 1,
       "judul": "Penandaan video bukan karena kata di judul",
       "isi": "Video dengan judul netral juga ditandai kurang dari satu jam setelah terbit.",
       "sebelum": "Pemicu penandaan dianggap kata berisiko di judul (smol, candy, stretch).",
       "sesudah": "Pemicu utamanya di unsur visual. Daftar elemen berisiko disusun ulang berbasis visual, dan pengujiannya harus berupa uji video terkontrol."
-    },
-    {
-      "tanggal": "2026-11-15",
-      "jenis": "sumber baru",
-      "tahap": 0,
-      "judul": "Empat paper ByteDance diverifikasi bisa dibuka",
-      "isi": "HLLM (2409.12740), LONGER (2505.04421), Interest Clock (2404.19357), dan X-Rec (2609.29180) masuk daftar sumber setelah tautannya diperiksa satu per satu."
-    },
-    {
-      "tanggal": "2026-11-15",
-      "jenis": "keputusan",
-      "tahap": 0,
-      "judul": "Situs riset dibuka, Tahap 0 selesai",
-      "isi": "Fondasi metode ditetapkan: sumber primer lebih dulu, empat tingkat keyakinan, dan catatan koreksi terbuka. Tahap 1 (psikologi penonton) dibuka."
     }
   ]
 }

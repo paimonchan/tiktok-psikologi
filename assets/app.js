@@ -94,7 +94,7 @@
   /* ---------- render: statistik ---------- */
   function renderStat(el, m) {
     el.innerHTML = (m.stat || []).map(function (s) {
-      return '<div class="stat"><b>' + esc(s.nilai) + "</b><span>" + esc(s.label) + "</span>" +
+      return '<div class="stat"' + (s.dari ? ' data-dari="' + esc(s.dari) + '"' : "") + "><b>" + esc(s.nilai) + "</b><span>" + esc(s.label) + "</span>" +
         (s.catatan ? "<em>" + esc(s.catatan) + "</em>" : "") + "</div>";
     }).join("");
   }
@@ -214,17 +214,70 @@
     if (el.getAttribute("data-aturan") !== "off" && d.aturan) {
       el.innerHTML = '<p class="quiet">' + esc(d.aturan) + "</p>";
     }
+    var info = {};
+    (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
     var grup = [];
     arr.forEach(function (e) {
       var b = String(e.tanggal || "").slice(0, 7);
       var g = grup.filter(function (x) { return x.bulan === b; })[0];
-      if (!g) { grup.push({ bulan: b, item: [e] }); } else { g.item.push(e); }
+      if (!g) { grup.push({ bulan: b, hari: [] }); g = grup[grup.length - 1]; }
+      var h = g.hari.filter(function (x) { return x.tanggal === e.tanggal; })[0];
+      if (!h) { h = { tanggal: e.tanggal, item: [] }; g.hari.push(h); }
+      h.item.push(e);
     });
     el.innerHTML += grup.map(function (g) {
       var nama = BULAN[parseInt(g.bulan.slice(5, 7), 10)] || g.bulan.slice(5, 7);
       return '<section class="logbulan"><h3>' + esc(nama + " " + g.bulan.slice(0, 4)) + "</h3>" +
-        '<div class="loglist">' + g.item.map(entriLog).join("") + "</div></section>";
+        g.hari.map(function (h) {
+          var meta = info[h.tanggal] || {};
+          return '<section class="loghari" id="log-' + esc(h.tanggal) + '">' +
+            '<div class="logharihead">' +
+            '<h4>' + esc(tanggalPanjang(h.tanggal)) + ' <span class="harinama">' + esc(namaHari(h.tanggal)) + "</span></h4>" +
+            '<span class="chip netral">' + h.item.length + " catatan</span></div>" +
+            (meta.rencana ? '<p class="dayline"><b>Rencana hari itu</b> ' + esc(meta.rencana) + "</p>" : "") +
+            (meta.hasil ? '<p class="dayline"><b>Hasilnya</b> ' + esc(meta.hasil) + "</p>" : "") +
+            '<div class="loglist">' + h.item.map(entriLog).join("") + "</div></section>";
+        }).join("") + "</section>";
     }).join("");
+    var kartu = document.querySelector('.stat[data-dari="log"]');
+    if (kartu) {
+      var b = kartu.querySelector("b");
+      var kat = kartu.querySelector("em");
+      if (b) b.textContent = arr.length;
+      if (kat) kat.textContent = grup.reduce(function (n, g) { return n + g.hari.length; }, 0) + " hari tercatat";
+    }
+  }
+  function namaHari(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return "";
+    var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return HARI[d.getDay()] || "";
+  }
+  function renderLogRail(el, d) {
+    var arr = (d && d.catatan) || [];
+    var hitung = {};
+    arr.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
+    var urut = Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; });
+    var hari = [];
+    arr.forEach(function (e) { if (!hari.filter(function (x) { return x === e.tanggal; }).length) hari.push(e.tanggal); });
+    var o = '<div class="card"><h3>Isi catatan</h3><ul class="kv">' +
+      '<li><b>' + arr.length + '</b><span>catatan total</span></li>' +
+      urut.map(function (k) { return "<li><b>" + hitung[k] + "</b><span>" + esc(k) + "</span></li>"; }).join("") +
+      "</ul></div>";
+    o += '<div class="card"><h3>Lompat ke hari</h3><ul class="kv">' +
+      hari.map(function (t) {
+        return '<li><a href="#log-' + esc(t) + '" data-jump="log-' + esc(t) + '">' + esc(tanggalPanjang(t)) + " (" + esc(namaHari(t)) + ")</a></li>";
+      }).join("") + "</ul></div>";
+    o += '<div class="card"><h3>Satuan waktu</h3><p class="quiet">' + esc(d.satuan || "") + "</p></div>";
+    el.innerHTML = o;
+    el.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest("a[data-jump]") : null;
+      if (!a) return;
+      ev.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-jump"));
+      if (t) t.scrollIntoView({ block: "start" });
+    });
   }
 
   /* ---------- jalankan per halaman ---------- */
@@ -266,10 +319,11 @@
         renderSumber(elSumber, s);
       }).catch(function () { gagal(elSumber, "sumber"); });
     }
-    var elLog = $("#log"), elLogRingkas = $("#logRingkas");
-    if (elLog || elLogRingkas) {
+    var elLog = $("#log"), elLogRingkas = $("#logRingkas"), elLogRail = $("#logRail");
+    if (elLog || elLogRingkas || elLogRail) {
       ambil((document.body.getAttribute("data-base") || "") + "data/log.json").then(function (d) {
         if (elLog) renderLog(elLog, d);
+        if (elLogRail) renderLogRail(elLogRail, d);
         if (elLogRingkas) renderLog(elLogRingkas, d, 3, true);
       }).catch(function () { gagal(elLog || elLogRingkas, "catatan"); });
     }

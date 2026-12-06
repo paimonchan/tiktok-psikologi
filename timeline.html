@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body data-base="" data-page="timeline">
 <a class="skip" href="#konten">Lewati ke konten</a>
@@ -49,18 +49,24 @@
       <span class="chip rencana"><span class="dot"></span>4 tahap direncanakan</span>
     </div>
   </div>
-  <ol class="timeline" id="timelineFull"></ol>
-  <h2 id="log">Log bertanggal</h2>
-  <p class="quiet">Bagian di atas adalah rencana (satuan: tahap). Bagian ini adalah catatan perubahan (satuan: tanggal). Setiap kali ada yang berubah, dicatat apa yang berubah, dan kalau ada perubahan pikiran, ditulis sebelum dan sesudahnya.</p>
+  <div class="layout with-rail">
+    <aside class="rail" id="logRail"></aside>
+    <div class="content">
+      <h2 id="peta">Peta tahap</h2>
+      <ol class="timeline" id="timelineFull"></ol>
+      <h2 id="log">Log bertanggal</h2>
+  <p class="quiet">Bagian ini catatan perubahan, dikelompokkan per bulan lalu per hari. Tiap hari punya rencana dan hasilnya sendiri, dan kalau ada perubahan pikiran, ditulis lengkap sebelum dan sesudahnya.</p>
   <div id="log"></div>
 
-  <div class="note"><b>Cara tahap dibuka.</b> Tahap berikutnya dimulai setelah keluaran tahap sebelumnya jadi dan bisa dibaca di situs ini. Kalau ada temuan mendesak dari lane praktis (Growth Lab), urutannya boleh maju, tapi pertanyaannya tetap satu per tahap.</div>
+      <div class="note"><b>Cara tahap dibuka.</b> Tahap berikutnya dimulai setelah keluaran tahap sebelumnya jadi dan bisa dibaca di situs ini. Kalau ada temuan mendesak dari lane praktis (Growth Lab), urutannya boleh maju, tapi pertanyaannya tetap satu per tahap.</div>
+    </div>
+  </div>
 </div>
 </main>
 <footer class="foot"><div class="wrap foot-grid">
   <span>Psikologi Algoritma TikTok, catatan riset terbuka. Setiap klaim menyebut sumbernya; yang belum terbukti ditandai.</span>
   <span class="foot-links"><a href="timeline.html">Timeline</a><a href="temuan.html">Temuan</a><a href="metode.html">Metode</a><a href="sumber.html">Sumber</a></span>
 </div></footer>
-<script src="assets/app.js?v=9" defer></script>
+<script src="assets/app.js?v=10" defer></script>
 </body>
 </html>

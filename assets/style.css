@@ -336,3 +336,14 @@ details.fold > .prose p:first-child { margin-top: 0; }
   .logringkas li { grid-template-columns: minmax(0, 1fr) auto; padding: .7rem 0; }
   .logringkas time { grid-column: 1 / -1; }
 }
+
+/* ---------- kelompok per hari ---------- */
+.loghari { margin: 1.1rem 0 0; scroll-margin-top: 76px; }
+.logharihead { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+.logharihead h4 { margin: 0; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; }
+.logharihead .harinama { font: 500 .76rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-soft); }
+.dayline { margin: .5rem 0 0; font-size: .92rem; color: var(--text-soft); }
+.dayline b { color: var(--text); }
+.dayline b::after { content: ": "; }
+.loglist { margin-top: .3rem; }
+.rail .kv a { color: var(--secondary); }

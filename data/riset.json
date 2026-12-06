@@ -3,7 +3,7 @@
     "judul": "Psikologi Algoritma TikTok",
     "tagline": "Riset bertahap soal psikologi algoritma TikTok: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan, dan bagaimana otak kita meresponsnya.",
     "status": "Tahap 1 berjalan",
-    "diperbarui": "15 Nov 2026",
+    "diperbarui": "6 Desember 2026",
     "pemilik": "ELITE.MIKO & Paimon",
     "cara_update": "Kirim temuan, tautan, atau koreksi lewat Telegram. Isi situs ini dibaca dari data/*.json, jadi menambah temuan tidak perlu menyentuh halaman."
   },
@@ -27,6 +27,12 @@
       "label": "Koreksi terbuka",
       "nilai": "3",
       "catatan": "klaim lama yang dibatalkan data"
+    },
+    {
+      "label": "Catatan log",
+      "nilai": "6",
+      "catatan": "2 hari tercatat",
+      "dari": "log"
     }
   ],
   "tahapan": [
