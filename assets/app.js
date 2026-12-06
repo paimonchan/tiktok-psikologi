@@ -404,8 +404,7 @@
         (h.tanggal === ini ? '<span class="haritag">hari ini</span>' : "") + "</header>" +
         '<div class="notes">' + h.item.map(catatanBaris).join("") + "</div></section>";
     }).join("");
-    el.innerHTML = '<p class="loginfo">' + urut.length + " catatan di " + periode.length +
-      " hari. Terbaru di atas, hari ini paling atas.</p>" + isi;
+    el.innerHTML = '<p class="loginfo">Terakhir dicatat ' + esc(tanggalPanjang(urut[0].tanggal)) + ".</p>" + isi;
   }
 
   /* ---------- jalankan per halaman ---------- */
