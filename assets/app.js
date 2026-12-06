@@ -86,26 +86,27 @@
       info.textContent = "Terakhir dicatat " + tanggalPanjang(daftar[0].tanggal) + ", " + daftar.length + " hari tersimpan.";
     }
 
+    /* beda dari hari sebelumnya: blok paling atas kalau ada beda,
+       cukup satu baris kalau tidak ada, dan tidak apa-apa kalau hari itu
+       memang hari paling awal yang tersimpan. */
     function blokBeda(h, sebelum) {
       var beda = h.beda || [];
-      if (!beda.length && !sebelum) return "";
-      var judul = beda.length
-        ? (sebelum ? "Berbeda dari hari sebelumnya, " + tanggalPanjang(sebelum.tanggal) : "Berbeda dari catatan sebelumnya")
-        : "Beda dari hari sebelumnya";
-      var isinya;
-      if (beda.length) {
-        isinya = beda.map(function (b) {
+      if (!beda.length) {
+        if (!sebelum) return "";
+        return '<p class="sejalan">Tidak ada yang berbeda dari hari sebelumnya, ' +
+          esc(tanggalPanjang(sebelum.tanggal)) + ".</p>";
+      }
+      return '<section class="blok beda"><h3 class="bedahead">' +
+        esc(sebelum ? "Berbeda dari hari sebelumnya, " + tanggalPanjang(sebelum.tanggal) : "Berbeda dari catatan sebelumnya") +
+        "</h3>" +
+        beda.map(function (b) {
           return '<div class="bedaitem">' +
             '<p class="bedapernyataan">' + esc(b.pernyataan) + "</p>" +
             '<div class="duaarah">' +
             '<div class="arah"><b>Sebelumnya</b><p>' + esc(b.sebelumnya || "") + "</p></div>" +
             '<div class="arah sesudah"><b>Sekarang</b><p>' + esc(b.sekarang || "") + "</p></div>" +
             "</div></div>";
-        }).join("");
-      } else {
-        isinya = '<p class="quiet">Tidak ada yang berbeda dari hari sebelumnya. Catatan hari ini sejalan dengan hasil sebelumnya.</p>';
-      }
-      return '<section class="blok beda"><h3>' + esc(judul) + "</h3>" + isinya + "</section>";
+        }).join("") + "</section>";
     }
 
     function tampilkan(tanggal) {
@@ -122,12 +123,12 @@
         '<p class="haritanggal">' + esc(namaHari(h.tanggal) + ", " + tanggalPanjang(h.tanggal)) + "</p>" +
         '<h2 class="harijudul">' + esc(h.judul || "Catatan hari ini") + "</h2></header>";
 
+      o += blokBeda(h, sebelum);
+
       if (h.ringkasan && h.ringkasan.length) {
         o += '<section class="blok"><h3>Ringkasan</h3><ul class="ringkas">' +
           h.ringkasan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
       }
-
-      o += blokBeda(h, sebelum);
 
       if (h.detail && h.detail.length) {
         o += '<section class="blok"><h3>Detail</h3><div class="detail">' +

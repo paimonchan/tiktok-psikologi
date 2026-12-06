@@ -153,8 +153,12 @@ h1 {
 .ringkas li { margin-bottom: .6rem; }
 
 /* blok beda: penanda kalau ada yang berbeda dari hari sebelumnya */
-.blok.beda { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.1rem 1.2rem; }
-.blok.beda h3 { color: var(--accent); }
+.blok.beda { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.15rem 1.25rem; }
+.blok.beda h3.bedahead {
+  font-family: var(--serif); font-size: clamp(1.15rem, 1.05rem + .5vw, 1.35rem); font-weight: 600;
+  letter-spacing: -.01em; text-transform: none; color: var(--accent); margin: 0 0 .9rem;
+}
+.sejalan { font-size: .9375rem; color: var(--ink-soft); margin: -.4rem 0 1.4rem; }
 .bedaitem + .bedaitem { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border-soft); }
 .bedapernyataan { font-weight: 600; margin: 0 0 .5rem; max-width: var(--measure); }
 
