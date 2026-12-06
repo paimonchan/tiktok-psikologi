@@ -31,7 +31,7 @@
   --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --fs-body:  1.0625rem;
   --fs-lead:  1.1875rem;
-  --fs-small: .8125rem;
+  --fs-small: .875rem;
   --lh:       1.72;
   --measure:  58ch;
   --gap:      clamp(1.1rem, .8rem + 1vw, 1.6rem);
@@ -179,15 +179,16 @@ h3 { font-size: clamp(1.15rem, 1.1rem + .35vw, 1.3rem); font-weight: 600; letter
 .chip.berjalan, .chip.sebagian { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
 .chip.rencana { color: var(--plan); background: var(--plan-soft); border-color: transparent; }
 .chip.lemah, .chip.batal { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
-.metaline { font-size: var(--fs-small); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+.metaline { font-size: var(--fs-small); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: baseline; }
 .metaline > span { max-width: 100%; }
+.metaline > span + span { padding-left: .9rem; border-left: 1px solid var(--border); }
 
 /* ---------- kartu & angka ---------- */
 .card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: var(--gap); }
 .card + .card { margin-top: .9rem; }
 
 .statgrid { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 1.7rem 0 .4rem; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: var(--radius); overflow: hidden; }
-.stat { display: flex; flex-direction: column; background: var(--bg); padding: .9rem 1.05rem; }
+.stat { display: flex; flex-direction: column; background: var(--bg); padding: 1.05rem 1.15rem; }
 .stat b { font: 600 clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem)/1.1 var(--serif); letter-spacing: -.02em; }
 .stat span { display: block; font: 500 var(--fs-small)/1.5 var(--sans); color: var(--ink-soft); margin-top: .3rem; }
 .stat em { display: block; font-style: normal; font-size: var(--fs-small); color: var(--ink-soft); margin-top: .15rem; }
@@ -389,6 +390,8 @@ footer.foot { border-top: 1px solid var(--border-soft); margin-top: var(--sec); 
 
 /* ---------- aturan responsif (ditaruh paling akhir supaya menang cascade) ---------- */
 @media (max-width: 900px) {
+  .metaline { flex-direction: column; gap: .15rem; }
+  .metaline > span + span { padding-left: 0; border-left: 0; }
   .alatbtn.lipat { display: inline-flex; }
   .logstat { display: none; }
   .logstat.dalam { display: block; font-size: var(--fs-small); }
