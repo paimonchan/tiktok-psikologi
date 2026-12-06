@@ -1,0 +1,70 @@
+{
+  "temuan": [
+    {
+      "id": "retensi-bukan-follower",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Sistem dioptimalkan untuk retensi, bukan jumlah follower",
+      "ringkas": "Tujuan yang dinyatakan di dokumen internal TikTok: nilai pengguna (termasuk nilai jangka panjang), nilai pencipta, dan nilai platform — diterjemahkan jadi metrik seperti retensi dan waktu tonton. Jumlah follower bukan faktor langsung dalam keputusan distribusi.",
+      "status": "terverifikasi",
+      "keyakinan": "kuat",
+      "sumber": [
+        "Dokumen internal TikTok (\"TikTok Algo 101\") — dikutip luas pemberitaan teknologi",
+        "Paper teknik ByteDance: HLLM (arxiv 2409.12740), LONGER (arxiv 2505.04421)"
+      ]
+    },
+    {
+      "id": "waktu-tonton-menang",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Waktu tonton mengalahkan pilihan \"tidak tertarik\"",
+      "ringkas": "Laporan Komisi Eropa (Nov 2026): algoritma memprioritaskan konten berdasarkan waktu tonton, di atas pilihan pengguna untuk melihat lebih sedikit konten tertentu. Artinya menekan \"not interested\" tidak otomatis mengurangi jenis konten itu bila kita tetap menontonnya lama.",
+      "status": "terverifikasi",
+      "keyakinan": "kuat",
+      "sumber": ["Laporan Komisi Eropa tentang sistem rekomendasi (Nov 2026)"]
+    },
+    {
+      "id": "kebiasaan-35-menit",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Kebiasaan menonton bisa terbentuk dalam ±35 menit",
+      "ringkas": "Dokumen gugatan di Kentucky: sekitar 260 video atau ±35 menit menonton sudah cukup untuk membentuk kebiasaan. Angka ini datang dari satu pihak dalam sengketa hukum, bukan pengukuran independen — karena itu statusnya baru \"sebagian\".",
+      "status": "sebagian terverifikasi",
+      "keyakinan": "sebagian",
+      "sumber": ["Dokumen gugatan Kentucky (dikutip dalam pemberitaan hukum)"]
+    },
+    {
+      "id": "repetisi-dihukum",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Repetisi dihukum oleh sistem",
+      "ringkas": "Dua sinyal negatif yang ada di dokumen internal: same_author_seen (karya dari pembuat yang sama muncul lagi dalam waktu dekat) dan same_tag_today (tag yang sama dipakai hari itu). Ini menjelaskan kenapa mengunggah banyak video mirip berdekatan bisa saling memakan jangkauan.",
+      "status": "terverifikasi",
+      "keyakinan": "kuat",
+      "sumber": ["Dokumen internal TikTok (\"TikTok Algo 101\")"]
+    },
+    {
+      "id": "mitos-kolam-trafik",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Dibantah: \"kolam trafik\" bertingkat 200 → 500 → 1.000",
+      "ringkas": "Folklor yang beredar di komunitas: video diuji ke 200 orang, kalau lolos naik ke 500, lalu 1.000, dan seterusnya. Tidak ditemukan sumber primer soal sistem bertingkat seperti itu. Istilah \"traffic pool\" di dokumen bocor merujuk pada eskalasi tinjauan manusia (moderasi), bukan mekanisme distribusi. Mekanisme yang benar lebih membosankan: satu sistem prediksi multi-tujuan yang menilai setiap kandidat konten.",
+      "status": "dibantah",
+      "keyakinan": "sebagian",
+      "sumber": [
+        "Dokumen internal TikTok (\"TikTok Algo 101\") — istilah aslinya soal eskalasi tinjauan",
+        "Paper teknik ByteDance: Interest Clock (arxiv 2404.19357), X-Rec (arxiv 2609.29180)"
+      ]
+    },
+    {
+      "id": "label-ai-netral",
+      "tahap": 1,
+      "tanggal": "Nov 2026",
+      "judul": "Belum terverifikasi: label \"AI-generated\" tidak menekan distribusi",
+      "ringkas": "Pernyataan pejabat TikTok: label konten AI tidak dengan sendirinya menurunkan jangkauan. Belum ada pengujian independen yang membuktikannya, dan konten AI tetap bisa dikurangi dari For You lewat kontrol pengguna maupun kebijakan konten tidak orisinal. Karena itu klaim ini ditandai belum terverifikasi, bukan dianggap fakta.",
+      "status": "belum terverifikasi",
+      "keyakinan": "lemah",
+      "sumber": ["Pernyataan pejabat TikTok soal kebijakan konten AI (2026)", "Pedoman For You TikTok"]
+    }
+  ]
+}

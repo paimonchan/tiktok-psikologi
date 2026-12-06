@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psikologi Algoritma TikTok — riset bertahap</title>
+<meta name="description" content="Riset bertahap soal psikologi algoritma TikTok: bagaimana sistem rekomendasi membentuk kebiasaan dan bagaimana otak kita meresponsnya.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('pat-tema');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body data-base="" data-page="index">
+<a class="skip" href="#konten">Lewati ke konten</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="8" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+        <path d="M15.4 6.5v9.9a3.1 3.1 0 1 1-2.6-3.06" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M15.4 6.5c.5 2.1 2 3.4 4.1 3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <span>Psikologi Algoritma TikTok<small>Riset bertahap</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="timeline.html">Timeline</a><a href="temuan.html">Temuan</a><a href="metode.html">Metode</a><a href="sumber.html">Sumber</a></nav>
+    <button class="iconbtn" id="btnTheme" type="button" aria-pressed="false" aria-label="Ganti tema"><span id="icoTheme" aria-hidden="true">&#9789;</span></button>
+    <button class="iconbtn" id="btnMenu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">&#9776;</button>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu halaman">
+  <div class="drawer-head"><span class="drawer-title">Menu</span>
+    <button class="iconbtn" id="btnDrawerClose" type="button" aria-label="Tutup menu">&#10005;</button></div>
+  <nav aria-label="Navigasi samping"><a href="index.html" aria-current="page"><span class="num">01</span>Beranda</a><a href="timeline.html"><span class="num">02</span>Timeline</a><a href="temuan.html"><span class="num">03</span>Temuan</a><a href="metode.html"><span class="num">04</span>Metode</a><a href="sumber.html"><span class="num">05</span>Sumber</a></nav>
+  <div class="drawer-foot">Isi halaman dibaca dari <b>data/*.json</b>. Diperbarui lewat Telegram.</div>
+</aside>
+<main id="konten">
+<div class="wrap">
+  <div class="pagehead">
+    <p class="eyebrow">Riset bertahap &middot; <span id="metaStatus">memuat&hellip;</span></p>
+    <h1>Psikologi Algoritma TikTok</h1>
+    <p class="lede" id="metaTagline">Memuat ringkasan riset&hellip;</p>
+    <div class="meta-row">
+      <span class="chip netral"><span class="dot"></span>sumber primer diutamakan</span>
+      <span class="chip netral"><span class="dot"></span>koreksi dibuka</span>
+      <span class="update-note" id="metaUpdate">&mdash;</span>
+    </div>
+    <div class="statgrid" id="statGrid"></div>
+  </div>
+
+  <div class="layout with-rail">
+
+    <div class="content">
+      <h2>Timeline riset</h2>
+      <p class="quiet">Enam tahap. Satu tahap berjalan pada satu waktu; tahap berikutnya dibuka setelah keluarannya jadi.</p>
+      <ol class="timeline" id="timeline"></ol>
+      <p><a href="timeline.html">Rincian tiap tahap, pertanyaan, dan keluarannya &rarr;</a></p>
+
+      <h2>Temuan terbaru</h2>
+      <div id="temuanRingkas"></div>
+      <p><a href="temuan.html">Semua temuan beserta tingkat keyakinannya &rarr;</a></p>
+
+      <details class="fold">
+        <summary>Cara membaca riset ini</summary>
+        <div class="prose">
+        <p>Tiga hal yang membedakan situs ini dari utas &ldquo;cara kerja algoritma&rdquo; yang beredar:</p>
+        <ul>
+          <li><b>Tingkat keyakinan ditulis.</b> Temuan yang belum ada bukti independen ditandai <i>belum terverifikasi</i>, bukan disamarkan jadi fakta.</li>
+          <li><b>Dirancang vs efek samping dipisah.</b> Banyak yang kita alami lahir dari interaksi banyak sistem, bukan dari satu keputusan yang ditulis di dokumen.</li>
+          <li><b>Koreksi tetap tampil.</b> Klaim yang pernah salah dibatalkan di halaman <a href="metode.html">Metode</a>, bukan dihapus dari sejarah.</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="card">
+        <h3>Status riset</h3>
+        <ul class="kv">
+          <li><b>Tahap aktif</b><span>Tahap 1 &mdash; psikologi penonton</span></li>
+          <li><b>Sifat riset</b><span>Bertahap, tidak dikejar sekaligus</span></li>
+          <li><b>Sumber</b><span>Dokumen resmi, dokumen internal, hukum, paper</span></li>
+          <li><b>Pemilik</b><span>ELITE.MIKO &amp; Paimon</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Aturan main</h3>
+        <ul class="kv">
+          <li><b>1</b><span>Setiap klaim menyebut sumbernya</span></li>
+          <li><b>2</b><span>Klaim lemah ditandai, tidak disembunyikan</span></li>
+          <li><b>3</b><span>Koreksi dicatat terbuka di halaman Metode</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tautan</h3>
+        <ul class="kv">
+          <li><a href="timeline.html">Timeline lengkap</a></li>
+          <li><a href="temuan.html">Semua temuan</a></li>
+          <li><a href="sumber.html">Daftar sumber</a></li>
+          <li><a href="https://paimonchan.github.io/tiktok-algo/" rel="noopener">TikTok Growth Lab</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap foot-grid">
+  <span>Psikologi Algoritma TikTok &mdash; catatan riset terbuka. Setiap klaim menyebut sumbernya; yang belum terbukti ditandai.</span>
+  <span class="foot-links"><a href="timeline.html">Timeline</a><a href="temuan.html">Temuan</a><a href="metode.html">Metode</a><a href="sumber.html">Sumber</a></span>
+</div></footer>
+<script src="assets/app.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "judul": "Psikologi Algoritma TikTok",
+    "tagline": "Deep dive bertahap ke dua arah: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan, dan bagaimana otak kita meresponsnya.",
+    "status": "Tahap 1 sedang berjalan",
+    "diperbarui": "15 Nov 2026",
+    "pemilik": "ELITE.MIKO & Paimon",
+    "cara_update": "Kirim temuan, tautan, atau koreksi lewat Telegram. Isi situs ini dibaca dari data/*.json, jadi menambah temuan tidak perlu menyentuh halaman."
+  },
+  "stat": [
+    { "label": "Tahap riset", "nilai": "6", "catatan": "1 berjalan · 1 selesai" },
+    { "label": "Temuan tercatat", "nilai": "6", "catatan": "semua bertaut sumber" },
+    { "label": "Belum terverifikasi", "nilai": "2", "catatan": "ditandai, tidak disembunyikan" },
+    { "label": "Koreksi terbuka", "nilai": "3", "catatan": "klaim lama yang dibatalkan data" }
+  ],
+  "tahapan": [
+    {
+      "n": 0,
+      "nama": "Fondasi: cara riset ini bekerja",
+      "status": "selesai",
+      "waktu": "Nov 2026",
+      "pertanyaan": "Bagaimana memisahkan klaim resmi, dokumen internal, putusan pengadilan, riset akademik, dan cerita komunitas — tanpa mencampurnya jadi satu kebenaran?",
+      "fokus": [
+        "Hierarki sumber: sumber primer lebih dulu (dokumen resmi, pengadilan, paper), pemberitaan hanya penunjuk arah",
+        "Empat tingkat keyakinan: terverifikasi · sebagian · belum terverifikasi · dibantah",
+        "Catatan koreksi terbuka supaya klaim yang salah tidak diulang"
+      ],
+      "hasil": "Aturan sumber, tingkat keyakinan, dan protokol koreksi sudah dipakai sejak tahap ini.",
+      "deliverable": "Halaman Metode + catatan koreksi",
+      "temuan": 0
+    },
+    {
+      "n": 1,
+      "nama": "Psikologi penonton: kenapa tidak bisa berhenti scroll",
+      "status": "berjalan",
+      "waktu": "Nov 2026 →",
+      "pertanyaan": "Sinyal apa yang membuat otak memilih lanjut scroll ketimbang menutup aplikasi — dan bagian mana yang memang dirancang, bagian mana efek samping?",
+      "fokus": [
+        "Imbalan variabel: ketidakpastian hadiah sebagai mesin utama kebiasaan",
+        "Hilangnya isyarat berhenti (infinite scroll, tanpa habis, tanpa jeda alami)",
+        "Habituasi dan eskalasi: kenapa dosis yang sama lama-lama terasa kurang",
+        "Momen keluar: apa yang benar-benar membuat orang akhirnya menutup aplikasi",
+        "Peran sinyal 'tidak tertarik' vs waktu tonton di keputusan sistem"
+      ],
+      "hasil": "4 temuan tercatat, 2 klaim masih ditandai belum terverifikasi.",
+      "deliverable": "Catatan temuan + tabel sinyal (apa yang dirancang vs efek samping)",
+      "temuan": 6
+    },
+    {
+      "n": 2,
+      "nama": "Psikologi pencipta: kenapa tetap posting walau jangkauan kecil",
+      "status": "rencana",
+      "waktu": "berikutnya",
+      "pertanyaan": "Kenapa angka kecil pun cukup untuk membuat orang kembali memposting — dan kapan dorongan itu berubah jadi merugikan diri sendiri?",
+      "fokus": [
+        "Penguatan intermiten: hadiah yang datang acak lebih kuat daripada yang tetap",
+        "Biaya tenggelam: karya yang sudah ditumpuk menahan orang untuk berhenti",
+        "Perbandingan sosial dari angka yang publik, bukan privasi",
+        "'Creator value' di dokumen internal: apa yang sistem harapkan dari pencipta kecil"
+      ],
+      "deliverable": "Daftar pemicu + pola berhenti yang sehat",
+      "temuan": 0
+    },
+    {
+      "n": 3,
+      "nama": "Algoritma sebagai pembentuk selera",
+      "status": "rencana",
+      "waktu": "berikutnya",
+      "pertanyaan": "Sejauh mana rekomendasi membentuk selera kita, bukan cuma mengikutinya?",
+      "fokus": [
+        "Loop umpan balik: tontonan hari ini menentukan rekomendasi besok",
+        "Apakah 'tidak tertarik' benar-benar mengubah apa yang disajikan",
+        "Efek ke remaja: seberapa cepat pola menonton mengeras",
+        "Homogenisasi konten: apakah selera menyempit atau justru melebar"
+      ],
+      "deliverable": "Ringkasan bukti akademik + peta bukti yang belum ada",
+      "temuan": 0
+    },
+    {
+      "n": 4,
+      "nama": "Dampak, etika, dan regulasi",
+      "status": "rencana",
+      "waktu": "berikutnya",
+      "pertanyaan": "Apa yang bisa diukur soal kesejahteraan pengguna — dan apa yang sengaja tidak diukur oleh sistem?",
+      "fokus": [
+        "Retensi vs kesejahteraan: metrik mana yang saling bertabrakan",
+        "Transparansi dan audit independen: apa yang sudah bisa diperiksa pihak luar",
+        "Regulasi: DSA, perlindungan data, dan kewajiban keterbukaan algoritma",
+        "Bagaimana klaim 'kesejahteraan' dibuktikan, bukan hanya diumumkan"
+      ],
+      "deliverable": "Ikhtisar regulasi + daftar pertanyaan audit",
+      "temuan": 0
+    },
+    {
+      "n": 5,
+      "nama": "Sintesis: yang bisa dipakai orang biasa",
+      "status": "rencana",
+      "waktu": "berikutnya",
+      "pertanyaan": "Dari semua temuan, mana yang benar-benar bisa dipakai penonton dan pencipta — dan apa yang masih tidak diketahui?",
+      "fokus": [
+        "Daftar tindakan untuk penonton (tanpa moralisasi berlebihan)",
+        "Daftar tindakan untuk pencipta (rasional, bukan mitos)",
+        "Batas kejujuran: hal-hal yang tetap tidak bisa diketahui dari luar"
+      ],
+      "deliverable": "Sintesis akhir + daftar 'yang masih tidak diketahui'",
+      "temuan": 0
+    }
+  ]
+}
