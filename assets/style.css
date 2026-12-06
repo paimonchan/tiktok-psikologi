@@ -2,8 +2,8 @@
    Psikologi Algoritma TikTok , sistem tampilan v2 (baca dulu)
    Prinsip: satu kolom baca yang sempit dan tenang, jarak antar blok
    lega, label kecil tidak lagi kapital-mono yang berisik.
-   Patokan: badan 17px (HP) sampai 18px (desktop), lebar baris maksimal
-   66 karakter, tinggi baris 1,72, dan tidak ada teks di bawah 13px.
+   Patokan: badan 17px (HP) sampai 18px (desktop), lebar baris sekitar
+   70 karakter, tinggi baris 1,72, dan tidak ada teks di bawah 13px.
    ============================================================ */
 
 :root {
@@ -33,7 +33,7 @@
   --fs-lead:  1.1875rem;
   --fs-small: .8125rem;
   --lh:       1.72;
-  --measure:  66ch;
+  --measure:  58ch;
   --gap:      clamp(1.1rem, .8rem + 1vw, 1.6rem);
   --sec:      clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
   --radius:   10px;
@@ -287,7 +287,7 @@ footer.foot { border-top: 1px solid var(--border-soft); margin-top: var(--sec); 
 @media (max-width: 640px) {
   h1 { max-width: none; }
   .tstep { grid-template-columns: 26px minmax(0, 1fr); gap: .8rem; }
-  .tstep .node { width: 25px; height: 25px; font-size: .75rem; }
+  .tstep .node { width: 26px; height: 26px; font-size: var(--fs-small); }
   .timeline::before { left: 12px; }
   .pagehead { padding-top: 1.4rem; }
 }
