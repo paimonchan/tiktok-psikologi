@@ -161,7 +161,7 @@ h2 {
   margin: var(--sec) 0 .7rem; max-width: 34ch;
 }
 h2:first-child { margin-top: 0; }
-h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.005em; margin: 1.8rem 0 .45rem; }
+h3 { font-size: clamp(1.15rem, 1.1rem + .35vw, 1.3rem); font-weight: 600; letter-spacing: -.005em; margin: 2rem 0 .5rem; }
 .lede { font-size: var(--fs-lead); line-height: 1.65; color: var(--ink-soft); margin: 0 0 1.1rem; }
 .meta-row { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: baseline; }
 .update-note { font-size: var(--fs-small); color: var(--ink-soft); }
@@ -213,7 +213,7 @@ h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.005em; margin: 1.
 .deliv strong { color: var(--ink); font-weight: 600; }
 
 .rincian { margin-top: .5rem; }
-.rincian > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; font-size: var(--fs-small); font-weight: 600; color: var(--link); }
+.rincian > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .9375rem; font-weight: 600; color: var(--link); }
 .rincian > summary::-webkit-details-marker { display: none; }
 .rincian > summary::after { content: ""; width: .4rem; height: .4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-1px); }
 .rincian[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
@@ -277,6 +277,7 @@ footer.foot { border-top: 1px solid var(--border-soft); margin-top: var(--sec); 
 .rail .card + .card { margin-top: .9rem; }
 .rail h3 { margin: 0 0 .5rem; font: 600 var(--fs-small)/1.5 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .rail .kv li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+.rail .kv li span, .rail .kv li a { overflow-wrap: anywhere; }
 .rail .kv b { font-size: .9375rem; }
 .rail .kv a { font-size: .9375rem; }
 
