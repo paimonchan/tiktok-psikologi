@@ -381,13 +381,21 @@ details.fold > .prose p:first-child { margin-top: 0; }
 /* pemisah antar kelompok alat, dan buka/tutup semua didorong ke ujung kanan */
 .alatblok + .alatblok { padding-left: 1.1rem; border-left: 1px solid var(--border-soft); }
 .logalat > .alatblok:last-child { margin-left: auto; }
-@media (max-width: 760px) { .alatblok + .alatblok { padding-left: 0; border-left: 0; } .logalat > .alatblok:last-child { margin-left: 0; } }
-.alatlabel { font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); }
+/* di HP: label di atas alatnya, dan kelompok pilihan boleh membungkus jadi baris chip terpisah */
+@media (max-width: 760px) {
+  .alatblok + .alatblok { padding-left: 0; border-left: 0; }
+  .logalat > .alatblok:last-child { margin-left: 0; }
+  .alatblok { flex-direction: column; align-items: flex-start; gap: .25rem; width: 100%; }
+  .segment { flex-wrap: wrap; border-radius: 14px; gap: 4px; padding: 4px; }
+  .segment button:not(.aktif) { background: var(--surface); border-color: var(--border-soft); }
+  .alatblok:last-child { flex-direction: row; gap: .9rem; }
+}
+.alatlabel { font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
 /* buka/tutup semua: gaya teks, bukan pil, supaya tidak tertukar dengan penyaring */
 .alatbtn { border: 0; background: transparent; color: var(--secondary); font: 600 .74rem/1 var(--mono); letter-spacing: .02em; min-height: 38px; padding: 0 .2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; transition: color .18s ease; }
 .alatbtn:hover { color: var(--accent); }
-.segment { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 999px; }
-.segment button { border: 0; background: transparent; color: var(--text-soft); font: 600 .74rem/1 var(--mono); letter-spacing: .03em; min-height: 38px; padding: .4rem .75rem; border-radius: 999px; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.segment { display: inline-flex; flex-wrap: nowrap; padding: 3px; gap: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 999px; }
+.segment button { border: 1px solid transparent; background: transparent; color: var(--text-soft); font: 600 .74rem/1 var(--mono); letter-spacing: .03em; min-height: 38px; padding: .4rem .75rem; border-radius: 999px; cursor: pointer; white-space: nowrap; overflow-wrap: normal; word-break: keep-all; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .segment button:hover { color: var(--text); }
 .segment button.aktif { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, .14); }
 [data-theme="dark"] .segment button.aktif { background: var(--surface-2); color: var(--text); box-shadow: none; }
