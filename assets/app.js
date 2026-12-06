@@ -79,7 +79,8 @@
     /* daftar hari: strip bergulir di HP, kolom tegak di desktop */
     pilih.innerHTML = daftar.map(function (h) {
       return '<button type="button" role="tab" data-hari="' + esc(h.tanggal) + '" aria-selected="false">' +
-        "<b>" + esc(namaHari(h.tanggal)) + "</b><span>" + esc(tanggalPanjang(h.tanggal)) + "</span></button>";
+        "<b>" + esc(namaHari(h.tanggal)) + "</b><span>" + esc(tanggalPanjang(h.tanggal)) + "</span>" +
+        (h.judul ? "<em>" + esc(h.judul) + "</em>" : "") + "</button>";
     }).join("");
 
     if (info) {
@@ -118,15 +119,22 @@
       var berikut = daftar[i - 1] || null;
       var o = "";
 
+      var fakta = [];
+      if ((h.beda || []).length) fakta.push((h.beda || []).length + " perubahan dari hari sebelumnya");
+      if ((h.detail || []).length) fakta.push((h.detail || []).length + " detail");
+      if ((h.sumber || []).length) fakta.push((h.sumber || []).length + " sumber");
+
       o += '<article class="hari">';
       o += '<header class="harihead">' +
         '<p class="haritanggal">' + esc(namaHari(h.tanggal) + ", " + tanggalPanjang(h.tanggal)) + "</p>" +
-        '<h2 class="harijudul">' + esc(h.judul || "Catatan hari ini") + "</h2></header>";
+        '<h2 class="harijudul">' + esc(h.judul || "Catatan hari ini") + "</h2>" +
+        (fakta.length ? '<p class="harifakta">' + fakta.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</p>" : "") +
+        "</header>";
 
       o += blokBeda(h, sebelum);
 
       if (h.ringkasan && h.ringkasan.length) {
-        o += '<section class="blok"><h3>Ringkasan</h3><ul class="ringkas">' +
+        o += '<section class="blok ringkasblok"><h3>Ringkasan</h3><ul class="ringkas">' +
           h.ringkasan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
       }
 
@@ -134,9 +142,9 @@
         o += '<section class="blok"><h3>Detail</h3><div class="detail">' +
           h.detail.map(function (it) {
             return '<article class="detailitem">' +
-              "<h4>" + esc(it.judul) + "</h4>" +
-              (it.keyakinan ? '<p class="keyakinan ' + esc(it.keyakinan) + '">' + esc(YAKIN[it.keyakinan] || it.keyakinan) + "</p>" : "") +
-              "<p>" + esc(it.isi) + "</p></article>";
+              '<div class="dhead"><h4>' + esc(it.judul) + "</h4>" +
+              (it.keyakinan ? '<span class="keyakinan ' + esc(it.keyakinan) + '">' + esc(YAKIN[it.keyakinan] || it.keyakinan) + "</span>" : "") +
+              "</div><p>" + esc(it.isi) + "</p></article>";
           }).join("") + "</div></section>";
       }
 
