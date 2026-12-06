@@ -353,15 +353,18 @@
   }
 
   /* ---------- render: daftar catatan (mode tinjau) ----------
-     Gaya daftar per tanggal, bukan garis waktu. Ada pengelompokan yang bisa
-     diganti langsung (hari / minggu / bulan) dan penyaring jenis catatan. */
+     Daftar per tanggal. Rentang pengelompokan dan penyaring jenis bisa diganti
+     langsung di halaman tanpa memuat ulang. */
   var MODE_LOG = "hari";
   var SARING_LOG = "semua";
+  function badgeJenis(jenis) {
+    var kls = KELAS_JENIS[jenis] || "netral";
+    return '<span class="jbadge ' + esc(kls) + '">' + esc(jenis) + "</span>";
+  }
   function barisLog(e) {
     var kls = KELAS_JENIS[e.jenis] || "netral";
-    return '<details class="catat">' +
-      '<summary><span class="jdot ' + esc(kls) + '"></span>' +
-      '<span class="jbadge ' + esc(kls) + '">' + esc(e.jenis) + "</span>" +
+    return '<details class="catat ' + esc(kls) + '">' +
+      "<summary>" + badgeJenis(e.jenis) +
       '<span class="jtitle">' + esc(e.judul) + "</span>" +
       '<span class="jchev" aria-hidden="true"></span></summary>' +
       '<div class="jbody"><p>' + esc(e.isi) + "</p>" +
@@ -373,61 +376,85 @@
         : "") +
       '<p class="jmeta">' + esc(tanggalPanjang(e.tanggal)) + (e.tahap != null ? ", Tahap " + esc(e.tahap) : "") + "</p></div></details>";
   }
-  function blokHariBaru(h) {
-    var o = '<section class="haribaris">' +
-      '<div class="harihead"><h3>' + esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h3>" +
-      '<span class="jcount">' + h.item.length + " catatan</span></div>";
-    if (h.meta && (h.meta.rencana || h.meta.hasil)) {
-      o += '<div class="harinote">' +
-        (h.meta.rencana ? '<p><span>Rencana</span>' + esc(h.meta.rencana) + "</p>" : "") +
-        (h.meta.hasil ? '<p><span>Hasil</span>' + esc(h.meta.hasil) + "</p>" : "") + "</div>";
-    }
-    return o + '<div class="rows">' + h.item.map(barisLog).join("") + "</div></section>";
+  function catatanHari(meta) {
+    if (!meta || (!meta.rencana && !meta.hasil)) return "";
+    return '<div class="harinote">' +
+      (meta.rencana ? '<p><span class="nlabel">Rencana</span><span class="ntext">' + esc(meta.rencana) + "</span></p>" : "") +
+      (meta.hasil ? '<p><span class="nlabel">Hasil</span><span class="ntext">' + esc(meta.hasil) + "</span></p>" : "") + "</div>";
   }
-  function renderLogList(el, d, halAwal) {
+  function kartuHari(h, pakaiHitung) {
+    return '<section class="grup harian"><header class="gruphead"><h2>' +
+      esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h2>" +
+      (pakaiHitung ? '<span class="jcount">' + h.item.length + " catatan</span>" : "") +
+      "</header>" + catatanHari(h.meta) +
+      '<div class="rows">' + h.item.map(barisLog).join("") + "</div></section>";
+  }
+  function subHari(h, pakaiHitung) {
+    return '<section class="haribaris"><div class="harihead"><h3>' +
+      esc(namaHari(h.tanggal)) + ", " + esc(tanggalPanjang(h.tanggal)) + "</h3>" +
+      (pakaiHitung ? '<span class="jcount">' + h.item.length + " catatan</span>" : "") +
+      "</div>" + catatanHari(h.meta) +
+      '<div class="rows">' + h.item.map(barisLog).join("") + "</div></section>";
+  }
+  function renderLogList(el, d) {
     var semua = (d && d.catatan) || [];
     if (!semua.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
     var info = {};
     (d.hari || []).forEach(function (h) { info[h.tanggal] = h; });
     var perHalaman = d.per_halaman || 20;
-    var halamanKe = halAwal || 1;
-    if (!MODE_LOG || !LABEL_KELOMPOK[MODE_LOG]) MODE_LOG = d.kelompok === "minggu" || d.kelompok === "bulan" ? d.kelompok : "hari";
-    if (SARING_LOG !== "semua") MODE_LOG = MODE_LOG;
+    var halamanKe = 1;
+    var hm = String(location.search).match(/[?&]hal=(\d+)/);
+    if (hm) halamanKe = Math.max(1, parseInt(hm[1], 10));
+    MODE_LOG = d.kelompok === "minggu" || d.kelompok === "bulan" ? d.kelompok : "hari";
+
+    var hitung = {};
+    semua.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
+    var jmlHari = susunPeriode(semua, "hari", info).reduce(function (n, p) { return n + p.hari.length; }, 0);
 
     function gambar() {
       var tersaring = SARING_LOG === "semua" ? semua : semua.filter(function (e) { return e.jenis === SARING_LOG; });
       var jmlHalaman = Math.max(1, Math.ceil(tersaring.length / perHalaman));
       if (halamanKe > jmlHalaman) halamanKe = jmlHalaman;
       var mulai = (halamanKe - 1) * perHalaman;
-      var potong = tersaring.slice(mulai, mulai + perHalaman);
-      var periode = susunPeriode(potong, MODE_LOG, info);
-
-      var hitung = {};
-      semua.forEach(function (e) { hitung[e.jenis] = (hitung[e.jenis] || 0) + 1; });
+      var periode = susunPeriode(tersaring.slice(mulai, mulai + perHalaman), MODE_LOG, info);
       var jenisAda = ["semua"].concat(Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; }));
-      var jmlHari = susunPeriode(semua, "hari", info).reduce(function (n, p) { return n + p.hari.length; }, 0);
 
-      var head = '<div class="logbar">' +
-        '<div class="logstat">' + semua.length + " catatan, " + jmlHari + " hari tercatat, " +
-        (hitung["perubahan pikiran"] || 0) + " perubahan pikiran</div>" +
+      var alat = '<div class="logbar">' +
+        '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari + "</b> hari tercatat, <b>" +
+        (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>" +
         '<div class="logalat">' +
-        '<div class="segment" role="group" aria-label="Pengelompokan">' +
+        '<div class="alatblok"><span class="alatlabel">Rentang</span><div class="segment">' +
         ["hari", "minggu", "bulan"].map(function (m) {
           return '<button type="button" data-mode="' + m + '"' + (MODE_LOG === m ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(LABEL_KELOMPOK[m]) + "</button>";
-        }).join("") + "</div>" +
-        '<div class="segment segment-saring" role="group" aria-label="Saring jenis">' +
+        }).join("") + "</div></div>" +
+        '<div class="alatblok"><span class="alatlabel">Jenis</span><div class="segment">' +
         jenisAda.map(function (k) {
-          var label = k === "semua" ? "semua" : k;
-          return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(label) + "</button>";
-        }).join("") + "</div></div></div>";
+          return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(k) + "</button>";
+        }).join("") + "</div></div>" +
+        '<div class="alatblok"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
+        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
+        "</div></div>";
 
-      var isi = periode.map(function (p) {
-        var label = MODE_LOG === "hari" ? labelPeriode(p.kunci.slice(0, 7), "bulan") : p.label;
-        var jml = p.hari.reduce(function (n, h) { return n + h.item.length; }, 0);
-        return '<section class="grup"><header class="gruphead"><h2>' + esc(label) + "</h2>" +
-          '<span class="jcount">' + jml + " catatan</span></header>" +
-          p.hari.map(blokHariBaru).join("") + "</section>";
-      }).join("");
+      var isi = "";
+      if (!periode.length) isi = '<p class="quiet">Tidak ada catatan untuk saringan ini.</p>';
+      else if (MODE_LOG === "hari") {
+        var bulanTerakhir = "";
+        isi = periode.map(function (p) {
+          var h = p.hari[0];
+          var b = h.tanggal.slice(0, 7);
+          var kepala = "";
+          if (b !== bulanTerakhir) { kepala = '<div class="bulandiv"><span>' + esc(labelPeriode(b, "bulan")) + "</span></div>"; bulanTerakhir = b; }
+          return kepala + kartuHari(h, true);
+        }).join("");
+      } else {
+        isi = periode.map(function (p) {
+          var jml = p.hari.reduce(function (n, h) { return n + h.item.length; }, 0);
+          var banyakHari = p.hari.length > 1;
+          return '<section class="grup"><header class="gruphead"><h2>' + esc(p.label) + "</h2>" +
+            '<span class="jcount">' + jml + " catatan, " + p.hari.length + " hari</span></header>" +
+            p.hari.map(function (h) { return subHari(h, banyakHari); }).join("") + "</section>";
+        }).join("");
+      }
 
       var kaki = "";
       if (jmlHalaman > 1) {
@@ -439,20 +466,20 @@
           Math.min(mulai + perHalaman, tersaring.length) + " dari " + tersaring.length + " catatan</span>" +
           '<span class="halamannav">' + tombol.join("") + "</span></nav>";
       }
-      el.innerHTML = head + (isi || '<p class="quiet">Tidak ada catatan untuk saringan ini.</p>') + kaki;
+      el.innerHTML = alat + isi + kaki;
     }
 
     el.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest("button") : null;
       if (!b) return;
-      if (b.getAttribute("data-mode")) {
-        MODE_LOG = b.getAttribute("data-mode"); halamanKe = 1; gambar();
-        var t = el.querySelector(".logbar"); if (t) t.scrollIntoView({ block: "nearest" });
-      } else if (b.getAttribute("data-saring")) {
-        SARING_LOG = b.getAttribute("data-saring"); halamanKe = 1; gambar();
-      } else if (b.getAttribute("data-hal")) {
-        halamanKe = parseInt(b.getAttribute("data-hal"), 10); gambar();
-        var h = el.querySelector(".grup"); if (h) h.scrollIntoView({ block: "start" });
+      var mode = b.getAttribute("data-mode"), saring = b.getAttribute("data-saring"),
+          hal = b.getAttribute("data-hal"), buka = b.getAttribute("data-buka");
+      if (mode) { MODE_LOG = mode; halamanKe = 1; gambar(); }
+      else if (saring) { SARING_LOG = saring; halamanKe = 1; gambar(); }
+      else if (hal) { halamanKe = parseInt(hal, 10); gambar(); var g = el.querySelector(".grup"); if (g) g.scrollIntoView({ block: "start" }); }
+      else if (buka !== null) {
+        var semuaCatat = el.querySelectorAll(".catat");
+        for (var i = 0; i < semuaCatat.length; i++) semuaCatat[i].open = buka === "1";
       }
     });
     gambar();
