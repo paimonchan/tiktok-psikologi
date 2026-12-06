@@ -384,8 +384,9 @@ details.fold > .prose p:first-child { margin-top: 0; }
 
 .alatlabel { font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
 /* buka/tutup semua: gaya teks, bukan pil, supaya tidak tertukar dengan penyaring */
-.alatbtn { border: 0; background: transparent; color: var(--secondary); font: 600 .74rem/1 var(--mono); letter-spacing: .02em; min-height: 38px; padding: 0 .2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; transition: color .18s ease; }
+.alatbtn { display: inline-flex; align-items: center; border: 0; background: transparent; color: var(--secondary); font: 600 .74rem/1 var(--mono); letter-spacing: .02em; min-height: 38px; padding: 0 .2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; transition: color .18s ease; }
 .alatbtn:hover { color: var(--accent); }
+.alatbtn.lipat { display: none; }
 .segment { display: inline-flex; flex-wrap: nowrap; max-width: 100%; min-width: 0; padding: 3px; gap: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 999px; }
 .segment button { border: 1px solid transparent; background: transparent; color: var(--text-soft); font: 600 .74rem/1 var(--mono); letter-spacing: .03em; min-height: 38px; padding: .4rem .75rem; border-radius: 999px; cursor: pointer; white-space: nowrap; overflow-wrap: normal; word-break: keep-all; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .segment button:hover { color: var(--text); }
@@ -456,6 +457,10 @@ details.fold > .prose p:first-child { margin-top: 0; }
   .logbar { position: sticky; top: 58px; z-index: 30; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: saturate(140%) blur(8px); }
 }
 @media (max-width: 900px) {
+  /* di HP alat saring dilipat dulu supaya daftar catatan tetap jadi yang utama */
+  .alatbtn.lipat { display: inline-flex; }
+  .logalat { display: none; }
+  .logalat.buka { display: flex; flex-direction: column; align-items: stretch; gap: .6rem; padding-top: .3rem; }
   .alatblok { flex-direction: column; align-items: flex-start; gap: .25rem; }
   .alatblok.aksi { flex-direction: row; align-items: center; gap: .9rem; }
   .alatblok + .alatblok { padding-left: 0; border-left: 0; }
