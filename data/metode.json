@@ -8,16 +8,28 @@
     "Tidak ada rekomendasi tanpa dasar. Saran untuk penonton atau pencipta menyebut temuan mana yang mendasarinya, dan sejujur apa pun batasnya."
   ],
   "tingkat_keyakinan": [
-    { "label": "terverifikasi", "arti": "Ada sumber primer yang bisa dibaca langsung, dan sumber itu menyatakan hal yang sama dengan temuan." },
-    { "label": "sebagian", "arti": "Sumber kuat tapi sepihak atau konteksnya sempit — misalnya dokumen gugatan atau satu laporan pengawas." },
-    { "label": "belum terverifikasi", "arti": "Baru pernyataan atau klaim pihak lain; belum ada bukti independen. Ditandai jelas di halaman Temuan." },
-    { "label": "dibantah", "arti": "Sempat beredar sebagai mitos atau pernah ditulis di riset ini, lalu tidak ditemukan dasarnya." }
+    {
+      "label": "terverifikasi",
+      "arti": "Ada sumber primer yang bisa dibaca langsung, dan sumber itu menyatakan hal yang sama dengan temuan."
+    },
+    {
+      "label": "sebagian",
+      "arti": "Sumber kuat tapi sepihak atau konteksnya sempit, misalnya dokumen gugatan atau satu laporan pengawas."
+    },
+    {
+      "label": "belum terverifikasi",
+      "arti": "Baru pernyataan atau klaim pihak lain; belum ada bukti independen. Ditandai jelas di halaman Temuan."
+    },
+    {
+      "label": "dibantah",
+      "arti": "Sempat beredar sebagai mitos atau pernah ditulis di riset ini, lalu tidak ditemukan dasarnya."
+    }
   ],
   "koreksi": [
     {
       "tanggal": "Nov 2026",
       "klaim": "\"Dua video yang diunggah berdekatan waktu akan saling memakan jangkauan.\"",
-      "kenapa": "Kesimpulan ini diambil dari selisih 64 detik pada stempel ID video — itu waktu unggah ke server, bukan waktu terbit. Waktu terbit resmi kedua video terpaut 6 jam.",
+      "kenapa": "Kesimpulan ini diambil dari selisih 64 detik pada stempel ID video, itu waktu unggah ke server, bukan waktu terbit. Waktu terbit resmi kedua video terpaut 6 jam.",
       "benar": "Jadi contoh ini tidak membuktikan apa pun soal jarak unggah. Sinyal repetisi (same_author_seen, same_tag_today) tetap nyata di dokumen internal, tetapi harus diuji dengan jarak terbit yang benar."
     },
     {

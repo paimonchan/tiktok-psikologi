@@ -1,7 +1,7 @@
 {
   "meta": {
     "judul": "Psikologi Algoritma TikTok",
-    "tagline": "Riset bertahap soal psikologi algoritma TikTok: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan — dan bagaimana otak kita meresponsnya.",
+    "tagline": "Riset bertahap soal psikologi algoritma TikTok: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan, dan bagaimana otak kita meresponsnya.",
     "status": "Tahap 1 berjalan",
     "diperbarui": "15 Nov 2026",
     "pemilik": "ELITE.MIKO & Paimon",
@@ -11,7 +11,7 @@
     {
       "label": "Tahap riset",
       "nilai": "6",
-      "catatan": "1 berjalan · 1 selesai · 4 direncanakan"
+      "catatan": "1 berjalan, 1 selesai, 4 direncanakan"
     },
     {
       "label": "Temuan tercatat",
@@ -35,10 +35,10 @@
       "nama": "Fondasi: cara riset ini bekerja",
       "status": "selesai",
       "waktu": "Nov 2026",
-      "pertanyaan": "Bagaimana memisahkan klaim resmi, dokumen internal, putusan pengadilan, riset akademik, dan cerita komunitas — tanpa mencampurnya jadi satu kebenaran?",
+      "pertanyaan": "Bagaimana memisahkan klaim resmi, dokumen internal, putusan pengadilan, riset akademik, dan cerita komunitas, tanpa mencampurnya jadi satu kebenaran?",
       "fokus": [
         "Hierarki sumber: sumber primer lebih dulu (dokumen resmi, pengadilan, paper), pemberitaan hanya penunjuk arah",
-        "Empat tingkat keyakinan: terverifikasi · sebagian · belum terverifikasi · dibantah",
+        "Empat tingkat keyakinan: terverifikasi, sebagian, belum terverifikasi, dibantah",
         "Catatan koreksi terbuka supaya klaim yang salah tidak diulang"
       ],
       "hasil": "Aturan sumber, tingkat keyakinan, dan protokol koreksi sudah dipakai sejak tahap ini.",
@@ -49,8 +49,8 @@
       "n": 1,
       "nama": "Psikologi penonton: kenapa tidak bisa berhenti scroll",
       "status": "berjalan",
-      "waktu": "Nov 2026 →",
-      "pertanyaan": "Sinyal apa yang membuat otak memilih lanjut scroll ketimbang menutup aplikasi — dan bagian mana yang memang dirancang, bagian mana efek samping?",
+      "waktu": "Nov 2026  ke ",
+      "pertanyaan": "Sinyal apa yang membuat otak memilih lanjut scroll ketimbang menutup aplikasi, dan bagian mana yang memang dirancang, bagian mana efek samping?",
       "fokus": [
         "Imbalan variabel: ketidakpastian hadiah sebagai mesin utama kebiasaan",
         "Hilangnya isyarat berhenti (infinite scroll, tanpa habis, tanpa jeda alami)",
@@ -67,7 +67,7 @@
       "nama": "Psikologi pencipta: kenapa tetap posting walau jangkauan kecil",
       "status": "rencana",
       "waktu": "berikutnya",
-      "pertanyaan": "Kenapa angka kecil pun cukup untuk membuat orang kembali memposting — dan kapan dorongan itu berubah jadi merugikan diri sendiri?",
+      "pertanyaan": "Kenapa angka kecil pun cukup untuk membuat orang kembali memposting, dan kapan dorongan itu berubah jadi merugikan diri sendiri?",
       "fokus": [
         "Penguatan intermiten: hadiah yang datang acak lebih kuat daripada yang tetap",
         "Biaya tenggelam: karya yang sudah ditumpuk menahan orang untuk berhenti",
@@ -97,7 +97,7 @@
       "nama": "Dampak, etika, dan regulasi",
       "status": "rencana",
       "waktu": "berikutnya",
-      "pertanyaan": "Apa yang bisa diukur soal kesejahteraan pengguna — dan apa yang sengaja tidak diukur oleh sistem?",
+      "pertanyaan": "Apa yang bisa diukur soal kesejahteraan pengguna, dan apa yang sengaja tidak diukur oleh sistem?",
       "fokus": [
         "Retensi vs kesejahteraan: metrik mana yang saling bertabrakan",
         "Transparansi dan audit independen: apa yang sudah bisa diperiksa pihak luar",
@@ -112,7 +112,7 @@
       "nama": "Sintesis: yang bisa dipakai orang biasa",
       "status": "rencana",
       "waktu": "berikutnya",
-      "pertanyaan": "Dari semua temuan, mana yang benar-benar bisa dipakai penonton dan pencipta — dan apa yang masih tidak diketahui?",
+      "pertanyaan": "Dari semua temuan, mana yang benar-benar bisa dipakai penonton dan pencipta, dan apa yang masih tidak diketahui?",
       "fokus": [
         "Daftar tindakan untuk penonton (tanpa moralisasi berlebihan)",
         "Daftar tindakan untuk pencipta (rasional, bukan mitos)",

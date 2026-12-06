@@ -4,40 +4,97 @@
       "nama": "Dokumen & pernyataan resmi TikTok",
       "catatan": "Sumber yang bisa dibuka sendiri, tanpa perantara pemberitaan.",
       "item": [
-        { "judul": "How TikTok recommends content", "url": "https://www.tiktok.com/support/faq_detail?id=7655285288050104852", "deskripsi": "Penjelasan resmi soal For You dan sinyal yang dipakai.", "kunci": "resmi · bisa dibuka" },
-        { "judul": "TikTok Recommendation System (halaman transparansi)", "url": "https://www.tiktok.com/safety/en/transparency/tiktok-recommendation-system", "deskripsi": "Gambaran sistem rekomendasi dan kontrol pengguna versi TikTok sendiri.", "kunci": "resmi · klaim sepihak" },
-        { "judul": "For You Feed Standards", "url": "https://www.tiktok.com/safety/en/policies-and-engagement/fyf-standards", "deskripsi": "Aturan konten apa yang layak masuk For You.", "kunci": "resmi" },
-        { "judul": "Creator Academy", "url": "https://www.tiktok.com/creator-academy", "deskripsi": "Materi resmi untuk pencipta — berguna untuk membandingkan apa yang diklaim vs apa yang terjadi.", "kunci": "resmi · dokumentasi pencipta" }
+        {
+          "judul": "How TikTok recommends content",
+          "url": "https://www.tiktok.com/support/faq_detail?id=7655285288050104852",
+          "deskripsi": "Penjelasan resmi soal For You dan sinyal yang dipakai.",
+          "kunci": "resmi, bisa dibuka"
+        },
+        {
+          "judul": "TikTok Recommendation System (halaman transparansi)",
+          "url": "https://www.tiktok.com/safety/en/transparency/tiktok-recommendation-system",
+          "deskripsi": "Gambaran sistem rekomendasi dan kontrol pengguna versi TikTok sendiri.",
+          "kunci": "resmi, klaim sepihak"
+        },
+        {
+          "judul": "For You Feed Standards",
+          "url": "https://www.tiktok.com/safety/en/policies-and-engagement/fyf-standards",
+          "deskripsi": "Aturan konten apa yang layak masuk For You.",
+          "kunci": "resmi"
+        },
+        {
+          "judul": "Creator Academy",
+          "url": "https://www.tiktok.com/creator-academy",
+          "deskripsi": "Materi resmi untuk pencipta, berguna untuk membandingkan apa yang diklaim vs apa yang terjadi.",
+          "kunci": "resmi, dokumentasi pencipta"
+        }
       ]
     },
     {
       "nama": "Dokumen internal (bocor) & investigasi",
       "catatan": "Sumber ini kuat tapi bukan dokumen resmi yang dipublikasikan: perlu ditandai statusnya setiap kali dipakai.",
       "item": [
-        { "judul": "\"TikTok Algo 101\" (dokumen internal)", "deskripsi": "Dokumen internal yang membahas tujuan optimisasi dan sinyal negatif seperti same_author_seen dan same_tag_today.", "kunci": "kebocoran · dikutip luas · tidak bisa ditautkan" },
-        { "judul": "Laporan Komisi Eropa tentang sistem rekomendasi (Nov 2026)", "deskripsi": "Menemukan bahwa waktu tonton diprioritaskan di atas pilihan \"tidak tertarik\" pengguna.", "kunci": "pengawas · temuan resmi" }
+        {
+          "judul": "\"TikTok Algo 101\" (dokumen internal)",
+          "deskripsi": "Dokumen internal yang membahas tujuan optimisasi dan sinyal negatif seperti same_author_seen dan same_tag_today.",
+          "kunci": "kebocoran, dikutip luas, tidak bisa ditautkan"
+        },
+        {
+          "judul": "Laporan Komisi Eropa tentang sistem rekomendasi (Nov 2026)",
+          "deskripsi": "Menemukan bahwa waktu tonton diprioritaskan di atas pilihan \"tidak tertarik\" pengguna.",
+          "kunci": "pengawas, temuan resmi"
+        }
       ]
     },
     {
       "nama": "Hukum & proses pengadilan",
       "item": [
-        { "judul": "Dokumen gugatan Kentucky", "deskripsi": "Sumber klaim \"260 video atau ±35 menit cukup membentuk kebiasaan\". Dokumen satu pihak dalam sengketa — karena itu tidak diangkat jadi fakta tunggal.", "kunci": "dokumen hukum · sepihak" }
+        {
+          "judul": "Dokumen gugatan Kentucky",
+          "deskripsi": "Sumber klaim \"260 video atau ±35 menit cukup membentuk kebiasaan\". Dokumen satu pihak dalam sengketa, karena itu tidak diangkat jadi fakta tunggal.",
+          "kunci": "dokumen hukum, sepihak"
+        }
       ]
     },
     {
       "nama": "Paper teknik ByteDance / TikTok",
-      "catatan": "Cara membaca paper ini: bukan dokumentasi perilaku sistem yang sebenarnya, tapi bukti arah rekayasa — apa yang diperbaiki dan dikejar. Tautan sudah diperiksa (https, bisa dibuka).",
+      "catatan": "Cara membaca paper ini: bukan dokumentasi perilaku sistem yang sebenarnya, tapi bukti arah rekayasa, apa yang diperbaiki dan dikejar. Tautan sudah diperiksa (https, bisa dibuka).",
       "item": [
-        { "judul": "HLLM: Hierarchical Large Language Model untuk rekomendasi", "url": "https://arxiv.org/abs/2409.12740", "deskripsi": "Rekomendasi berbasis LLM, bertingkat: item dulu, lalu preferensi pengguna.", "kunci": "paper · arxiv 2409.12740" },
-        { "judul": "LONGER: long-sequence modeling di sistem rekomendasi industri", "url": "https://arxiv.org/abs/2505.04421", "deskripsi": "Menangani riwayat perilaku yang sangat panjang — relevan untuk membahas habituation.", "kunci": "paper · arxiv 2505.04421" },
-        { "judul": "Interest Clock: persepsi waktu di sistem rekomendasi streaming", "url": "https://arxiv.org/abs/2404.19357", "deskripsi": "Menambahkan dimensi waktu ke minat pengguna: minat berubah sepanjang hari.", "kunci": "paper · arxiv 2404.19357" },
-        { "judul": "X-Rec Technical Report", "url": "https://arxiv.org/abs/2609.29180", "deskripsi": "Pengambilan kandidat konten secara generatif (flow matching) — arah riset retrieval terbaru.", "kunci": "paper · arxiv 2609.29180" }
+        {
+          "judul": "HLLM: Hierarchical Large Language Model untuk rekomendasi",
+          "url": "https://arxiv.org/abs/2409.12740",
+          "deskripsi": "Rekomendasi berbasis LLM, bertingkat: item dulu, lalu preferensi pengguna.",
+          "kunci": "paper, arxiv 2409.12740"
+        },
+        {
+          "judul": "LONGER: long-sequence modeling di sistem rekomendasi industri",
+          "url": "https://arxiv.org/abs/2505.04421",
+          "deskripsi": "Menangani riwayat perilaku yang sangat panjang, relevan untuk membahas habituation.",
+          "kunci": "paper, arxiv 2505.04421"
+        },
+        {
+          "judul": "Interest Clock: persepsi waktu di sistem rekomendasi streaming",
+          "url": "https://arxiv.org/abs/2404.19357",
+          "deskripsi": "Menambahkan dimensi waktu ke minat pengguna: minat berubah sepanjang hari.",
+          "kunci": "paper, arxiv 2404.19357"
+        },
+        {
+          "judul": "X-Rec Technical Report",
+          "url": "https://arxiv.org/abs/2609.29180",
+          "deskripsi": "Pengambilan kandidat konten secara generatif (flow matching), arah riset retrieval terbaru.",
+          "kunci": "paper, arxiv 2609.29180"
+        }
       ]
     },
     {
       "nama": "Situs pendamping",
       "item": [
-        { "judul": "TikTok Growth Lab (jangkauan akun)", "url": "https://paimonchan.github.io/tiktok-algo/", "deskripsi": "Lane praktis yang jalan paralel: audit akun, analitik, dan playbook jangkauan. Temuan di sana sering jadi bahan pertanyaan di sini.", "kunci": "situs · lane terpisah" }
+        {
+          "judul": "TikTok Growth Lab (jangkauan akun)",
+          "url": "https://paimonchan.github.io/tiktok-algo/",
+          "deskripsi": "Lane praktis yang jalan paralel: audit akun, analitik, dan playbook jangkauan. Temuan di sana sering jadi bahan pertanyaan di sini.",
+          "kunci": "situs, lane terpisah"
+        }
       ]
     }
   ]

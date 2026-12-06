@@ -1,5 +1,5 @@
 /* ============================================================
-   Psikologi Algoritma TikTok — shell: tema, drawer, renderer data
+   Psikologi Algoritma TikTok , shell: tema, drawer, renderer data
    Semua angka yang tampil dihitung dari data/*.json (tidak ada
    angka hardcode di HTML) supaya tidak pernah basi.
    ============================================================ */
@@ -103,7 +103,7 @@
   function renderTimeline(el, tahap, ringkas) {
     el.innerHTML = (tahap || []).map(function (t) {
       var o = '<li class="tstep ' + esc(t.status) + '">' +
-        '<span class="node" aria-hidden="true">' + esc(String(t.n == null ? "•" : t.n)) + "</span>" +
+        '<span class="node" aria-hidden="true">' + esc(String(t.n == null ? "-" : t.n)) + "</span>" +
         '<div class="tbody">' +
         '<div class="tmeta">' +
         '<span class="chip ' + esc(t.status) + '"><span class="dot"></span>' + esc(t.status) + "</span>" +
@@ -175,6 +175,48 @@
     }).join("");
   }
 
+
+  /* ---------- render: log bertanggal ---------- */
+  var BULAN = { 1: "Januari", 2: "Februari", 3: "Maret", 4: "April", 5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus", 9: "September", 10: "Oktober", 11: "November", 12: "Desember" };
+  var KELAS_JENIS = { "perubahan pikiran": "berjalan", "koreksi": "sebagian", "temuan baru": "kuat", "sumber baru": "netral", "keputusan": "rencana" };
+  function tanggalPanjang(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return iso || "";
+    return parseInt(p[2], 10) + " " + (BULAN[parseInt(p[1], 10)] || p[1]) + " " + p[0];
+  }
+  function entriLog(e) {
+    var kls = KELAS_JENIS[e.jenis] || "netral";
+    var o = '<article class="logitem ' + esc(kls) + '">' +
+      '<div class="logmeta"><time datetime="' + esc(e.tanggal) + '">' + esc(tanggalPanjang(e.tanggal)) + "</time>" +
+      '<span class="chip ' + esc(kls) + '"><span class="dot"></span>' + esc(e.jenis) + "</span>" +
+      (e.tahap != null ? '<span class="chip netral">Tahap ' + esc(e.tahap) + "</span>" : "") + "</div>" +
+      "<h4>" + esc(e.judul) + "</h4><p>" + esc(e.isi) + "</p>";
+    if (e.sebelum || e.sesudah) {
+      o += '<div class="ubah">' +
+        (e.sebelum ? "<p><b>Sebelum:</b> " + esc(e.sebelum) + "</p>" : "") +
+        (e.sesudah ? "<p><b>Sesudah:</b> " + esc(e.sesudah) + "</p>" : "") + "</div>";
+    }
+    return o + "</article>";
+  }
+  function renderLog(el, d, batas) {
+    var arr = (d && d.catatan ? d.catatan : []).slice(0, batas || 999);
+    if (!arr.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
+    if (el.getAttribute("data-aturan") !== "off" && d.aturan) {
+      el.innerHTML = '<p class="quiet">' + esc(d.aturan) + "</p>";
+    }
+    var grup = [];
+    arr.forEach(function (e) {
+      var b = String(e.tanggal || "").slice(0, 7);
+      var g = grup.filter(function (x) { return x.bulan === b; })[0];
+      if (!g) { grup.push({ bulan: b, item: [e] }); } else { g.item.push(e); }
+    });
+    el.innerHTML += grup.map(function (g) {
+      var nama = BULAN[parseInt(g.bulan.slice(5, 7), 10)] || g.bulan.slice(5, 7);
+      return '<section class="logbulan"><h3>' + esc(nama + " " + g.bulan.slice(0, 4)) + "</h3>" +
+        '<div class="loglist">' + g.item.map(entriLog).join("") + "</div></section>";
+    }).join("");
+  }
+
   /* ---------- jalankan per halaman ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var urlMeta = (document.body.getAttribute("data-base") || "") + "data/riset.json";
@@ -213,6 +255,13 @@
       ambil((document.body.getAttribute("data-base") || "") + "data/sumber.json").then(function (s) {
         renderSumber(elSumber, s);
       }).catch(function () { gagal(elSumber, "sumber"); });
+    }
+    var elLog = $("#log"), elLogRingkas = $("#logRingkas");
+    if (elLog || elLogRingkas) {
+      ambil((document.body.getAttribute("data-base") || "") + "data/log.json").then(function (d) {
+        if (elLog) renderLog(elLog, d);
+        if (elLogRingkas) renderLog(elLogRingkas, d, 3);
+      }).catch(function () { gagal(elLog || elLogRingkas, "catatan"); });
     }
   });
 })();

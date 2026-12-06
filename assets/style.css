@@ -1,5 +1,5 @@
 /* ============================================================
-   Psikologi Algoritma TikTok — design tokens & komponen
+   Psikologi Algoritma TikTok , design tokens & komponen
    Gaya: editorial research publication. Serif display (Newsreader),
    Inter untuk teks/UI, JetBrains Mono untuk label & meta.
    Palet: navy institusional + aksen amber (dari rekomendasi design system).
@@ -287,7 +287,7 @@ details.fold > summary {
 }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::after { content: "+"; font: 600 1.1rem/1 var(--mono); color: var(--text-soft); }
-details.fold[open] > summary::after { content: "–"; }
+details.fold[open] > summary::after { content: "-"; }
 details.fold > .prose { padding: 0 1rem 1rem; max-width: none; }
 details.fold > .prose p:first-child { margin-top: 0; }
 
@@ -302,3 +302,23 @@ details.fold > .prose p:first-child { margin-top: 0; }
   .rail .kv li { padding-block: .45rem; }
   .foot-links { gap: .1rem 1rem; }
 }
+
+/* ---------- log bertanggal ---------- */
+.logbulan { margin-top: 1.5rem; }
+.logbulan h3 { font: 600 .78rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); margin: 0 0 .5rem; }
+.loglist { border-left: 1px solid var(--border); padding-left: 1.1rem; }
+.logitem { position: relative; padding: .9rem 0 .9rem 1rem; }
+.logitem + .logitem { border-top: 1px solid var(--border-soft); }
+.logitem::before { content: ""; position: absolute; left: -1.44rem; top: 1.4rem; width: 9px; height: 9px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg); }
+.logitem.berjalan::before, .logitem.sebagian::before { background: var(--warn); }
+.logitem.kuat::before { background: var(--ok); }
+.logitem.rencana::before { background: var(--plan); }
+.logmeta { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; margin-bottom: .4rem; }
+.logmeta time { font: 500 .78rem/1.5 var(--mono); color: var(--text-soft); }
+.logitem h4 { margin: 0 0 .3rem; font-size: 1.03rem; font-weight: 650; letter-spacing: -.01em; }
+.logitem p { margin: 0 0 .5rem; }
+.logitem p:last-child { margin-bottom: 0; }
+.ubah { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: .6rem .8rem; font-size: .9rem; }
+.ubah p { margin: 0 0 .35rem; }
+.ubah p:last-child { margin-bottom: 0; }
+.ubah b { color: var(--text); }
