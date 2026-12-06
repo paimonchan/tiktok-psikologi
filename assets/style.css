@@ -379,18 +379,9 @@ details.fold > .prose p:first-child { margin-top: 0; }
 .logalat { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: center; min-width: 0; }
 .alatblok { display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 .alatblok + .alatblok { padding-left: 1.1rem; border-left: 1px solid var(--border-soft); }
-/* di desktop bar ini menempel di bawah header */
-@media (min-width: 901px) {
-  .logbar { position: sticky; top: 58px; z-index: 30; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: saturate(140%) blur(8px); }
-}
+
 /* di HP: label di atas alatnya, dan kelompok pilihan boleh membungkus jadi baris chip terpisah */
-@media (max-width: 900px) {
-  .alatblok { flex-direction: column; align-items: flex-start; gap: .25rem; }
-  .alatblok.aksi { flex-direction: row; align-items: center; gap: .9rem; }
-  .alatblok + .alatblok { padding-left: 0; border-left: 0; }
-  .segment { flex-wrap: wrap; border-radius: 14px; gap: 4px; padding: 4px; }
-  .segment button:not(.aktif) { background: var(--surface); border-color: var(--border-soft); }
-}
+
 .alatlabel { font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
 /* buka/tutup semua: gaya teks, bukan pil, supaya tidak tertukar dengan penyaring */
 .alatbtn { border: 0; background: transparent; color: var(--secondary); font: 600 .74rem/1 var(--mono); letter-spacing: .02em; min-height: 38px; padding: 0 .2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; transition: color .18s ease; }
@@ -457,4 +448,17 @@ details.fold > .prose p:first-child { margin-top: 0; }
   .jtitle { grid-column: 2; grid-row: 1; }
   .jchev { grid-column: 2; grid-row: 2; justify-self: end; }
   .harinote p { font-size: .88rem; }
+}
+
+/* ---------- aturan responsif halaman log (ditaruh paling akhir supaya menang cascade) ---------- */
+/* di desktop bar ini menempel di bawah header */
+@media (min-width: 901px) {
+  .logbar { position: sticky; top: 58px; z-index: 30; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: saturate(140%) blur(8px); }
+}
+@media (max-width: 900px) {
+  .alatblok { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .alatblok.aksi { flex-direction: row; align-items: center; gap: .9rem; }
+  .alatblok + .alatblok { padding-left: 0; border-left: 0; }
+  .segment { flex-wrap: wrap; border-radius: 14px; gap: 4px; padding: 4px; }
+  .segment button:not(.aktif) { background: var(--surface); border-color: var(--border-soft); }
 }
