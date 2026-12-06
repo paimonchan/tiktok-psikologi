@@ -1,55 +1,60 @@
-# Psikologi Algoritma TikTok
+# Riset Algoritma TikTok, catatan harian
 
-Situs riset bertahap soal **sisi psikologi algoritma TikTok**: bagaimana sistem rekomendasi dirancang untuk membentuk kebiasaan, dan bagaimana otak kita meresponsnya.
+Satu halaman riset. Pilih satu hari, lalu baca ringkasan dan detailnya. Kalau ada pernyataan atau hasil yang berbeda dari hari sebelumnya, perbedaannya ditandai di bagian atas hari itu.
 
 Live: **https://paimonchan.github.io/tiktok-psikologi/**
 
-## Apa ini, apa bukan
+## Isi halaman
 
-- **Ini:** catatan riset terbuka. Setiap temuan mencantumkan sumber dan tingkat keyakinan. Klaim yang belum terbukti ditandai, bukan disembunyikan. Koreksi ditulis terbuka.
-- **Bukan:** lane praktis untuk menaikkan jangkauan akun. Untuk itu ada lane terpisah: [TikTok Growth Lab](https://paimonchan.github.io/tiktok-algo/).
+- Daftar hari, terbaru di atas. Di HP berbentuk strip bergulir, di desktop jadi kolom di kiri.
+- Isi hari terpilih: ringkasan, blok perbedaan dari hari sebelumnya, detail, lalu sumber hari itu.
+- Alamat halaman bisa dibagikan per hari: `?hari=2026-12-06`.
 
-## Struktur
+## Struktur berkas
 
 ```
-index.html      Beranda: status, statistik, timeline ringkas, temuan terbaru
-timeline.html   Enam tahap riset, pertanyaan, fokus, keluaran per tahap
-temuan.html     Semua temuan + tingkat keyakinan + sumbernya
-metode.html     Aturan sumber, tingkat keyakinan, catatan koreksi
-sumber.html     Daftar sumber per kelompok kekuatan bukti
-assets/         style.css (design tokens, light+dark), app.js (shell + renderer)
-data/           riset, temuan, metode, sumber, semua isi dinamis
+index.html        Satu halaman: pemilih hari + isi hari terpilih
+assets/style.css  Tampilan (terang dan gelap), patokan baca 58ch dan badan 17 sampai 18px
+assets/app.js     Membaca data/harian.json lalu menggambar pemilih hari dan isi hari
+data/harian.json  Semua catatan riset, satu objek per hari
 ```
 
-Situs ini **tanpa build** (HTML/CSS/JS tangan). Semua isi yang berubah dibaca dari `data/*.json`; halaman tidak perlu disentuh saat menambah temuan.
+Tanpa proses build. Semua isi dibaca dari `data/harian.json`; halaman tidak perlu disentuh saat menambah catatan.
 
-## Cara memperbarui (lewat Telegram)
+## Bentuk satu hari di data/harian.json
 
-1. Kirim temuan / tautan / koreksi ke chat.
-2. Agent mengubah file yang sesuai:
-   - temuan baru jadi `data/temuan.json`
-   - tahap baru atau status tahap jadi `data/riset.json`
-   - sumber baru jadi `data/sumber.json`
-   - koreksi/metode jadi `data/metode.json`
-3. Naikkan versi aset di semua halaman (`assets/app.js?v=N`, `assets/style.css?v=N`) supaya tidak tertahan cache GitHub Pages, lalu push ke `main`.
-
-Hitungan yang tampil di situs (jumlah temuan, tahap, sumber, koreksi) **dihitung dari data saat render**, tidak ada angka tetap di HTML, jadi tidak bisa basi diam-diam.
-
-## Deploy
-
-Push ke `main` = Pages otomatis menyajikan ulang (branch/legacy, tanpa workflow CI). Verifikasi setelah push:
-
-```bash
-B="https://paimonchan.github.io/tiktok-psikologi"
-for p in "" timeline.html temuan.html metode.html sumber.html assets/style.css assets/app.js data/riset.json; do
-  printf '%-22s %s\n' "/$p" "$(curl -s -o /dev/null -w '%{http_code}' -m 20 "$B/$p")"
-done
+```json
+{
+  "tanggal": "2026-12-06",
+  "judul": "Rumah riset dibuka",
+  "ringkasan": ["poin singkat hari itu"],
+  "beda": [
+    {
+      "pernyataan": "hal yang berubah",
+      "sebelumnya": "yang diyakini sebelum hari ini",
+      "sekarang": "yang berlaku sekarang"
+    }
+  ],
+  "detail": [{ "judul": "judul catatan", "isi": "uraian", "keyakinan": "kuat" }],
+  "sumber": [{ "judul": "nama sumber", "url": "https://...", "deskripsi": "catatan singkat" }],
+}
 ```
 
-## Prinsip penulisan
+Keterangan singkat:
 
-1. Sumber primer lebih dulu; berita hanya penunjuk arah.
-2. Bedakan **dirancang** dari **efek samping**.
-3. Korelasi tidak dinaikkan pangkat jadi sebab.
-4. Klaim lemah ditandai: `sebagian`, `belum terverifikasi`, `dibantah`.
-5. Koreksi dicatat terbuka, tidak dihapus.
+- `ringkasan`: dua sampai empat poin, jadi yang pertama terbaca begitu hari dibuka.
+- `beda`: hanya diisi kalau ada yang berbeda dari hari sebelumnya. Blok ini yang menandai perubahan, lengkap dengan kolom sebelumnya dan sekarang.
+- `keyakinan`: `kuat`, `sebagian`, atau `lemah`. Dipakai untuk menandai temuan yang belum terverifikasi.
+- `sumber`: daftar rujukan hari itu, boleh tanpa tautan kalau sumbernya dokumen internal.
+
+## Cara menambah catatan
+
+1. Tambah satu objek baru ke `data/harian.json` dengan tanggal ISO.
+2. Kalau ada yang berbeda dari hari sebelumnya, isi `beda` supaya perbedaannya ikut ditandai.
+3. Commit dan push ke `main`; GitHub Pages langsung memperbarui.
+
+## Aturan yang berlaku
+
+- Setiap klaim menyebut sumbernya.
+- Klaim lemah ditandai, bukan disembunyikan.
+- Kalau catatan lama ternyata salah, tulis perubahannya di `beda` hari itu, jangan dihapus dari sejarah.

@@ -1,0 +1,169 @@
+{
+  "catatan": "Satu objek per hari riset. Isinya: ringkasan singkat, detail, dan daftar beda kalau ada yang berbeda dari catatan sebelumnya.",
+  "cara_menambah": "Tambah satu objek ke daftar hari dengan tanggal ISO. Field ringkasan untuk poin singkat, detail untuk uraian, beda untuk menandai hal yang berbeda dari hari sebelumnya, sumber untuk daftar rujukan hari itu.",
+  "hari": [
+    {
+      "tanggal": "2026-12-06",
+      "judul": "Rumah riset dibuka",
+      "ringkasan": [
+        "Fondasi metode ditetapkan: sumber primer lebih dulu, empat tingkat keyakinan, dan catatan koreksi dibuka.",
+        "Bagian pertama yang digali: psikologi penonton, soal kenapa orang sulit berhenti scroll."
+      ],
+      "beda": [],
+      "detail": [
+        {
+          "judul": "Situs riset dibuka",
+          "isi": "Fondasi metode ditetapkan: sumber primer lebih dulu, empat tingkat keyakinan, dan catatan koreksi dibuka. Bagian psikologi penonton mulai digali dari sini."
+        },
+        {
+          "judul": "Empat paper ByteDance diverifikasi bisa dibuka",
+          "isi": "HLLM (2409.12740), LONGER (2505.04421), Interest Clock (2404.19357), dan X-Rec (2609.29180) masuk daftar sumber setelah tautannya diperiksa satu per satu."
+        }
+      ],
+      "sumber": [
+        {
+          "judul": "HLLM: Hierarchical Large Language Model untuk rekomendasi",
+          "url": "https://arxiv.org/abs/2409.12740",
+          "deskripsi": "Rekomendasi berbasis LLM, bertingkat: item dulu, lalu preferensi pengguna."
+        },
+        {
+          "judul": "LONGER: long-sequence modeling di sistem rekomendasi industri",
+          "url": "https://arxiv.org/abs/2505.04421",
+          "deskripsi": "Menangani riwayat perilaku yang sangat panjang, relevan untuk membahas habituation."
+        },
+        {
+          "judul": "Interest Clock: persepsi waktu di sistem rekomendasi streaming",
+          "url": "https://arxiv.org/abs/2404.19357",
+          "deskripsi": "Menambahkan dimensi waktu ke minat pengguna: minat berubah sepanjang hari."
+        },
+        {
+          "judul": "X-Rec Technical Report",
+          "url": "https://arxiv.org/abs/2609.29180",
+          "deskripsi": "Pengambilan kandidat konten secara generatif, arah riset retrieval terbaru."
+        }
+      ]
+    },
+    {
+      "tanggal": "2026-11-14",
+      "judul": "Temuan tahap pertama, dan angka akun dibersihkan",
+      "ringkasan": [
+        "Enam temuan tahap pertama selesai, lengkap dengan sumber dan tingkat keyakinannya.",
+        "Angka akun dibersihkan: baseline organik berubah dari 49.200 views jadi sekitar 13.200 views.",
+        "Pemicu penandaan video berpindah dari kata di judul ke unsur visual."
+      ],
+      "beda": [
+        {
+          "pernyataan": "Capaian video di akun",
+          "sebelumnya": "Video dianggap dapat 49.200 views organik dengan sekitar 1.600 follower baru.",
+          "sekarang": "Sekitar 73% views dan 94% follower baru datang dari promosi berbayar. Baseline organik sekitar 13.200 views dan 100 follower."
+        },
+        {
+          "pernyataan": "Pemicu penandaan video",
+          "sebelumnya": "Pemicunya dianggap kata berisiko di judul, seperti smol, candy, dan stretch.",
+          "sekarang": "Pemicu utamanya unsur visual. Daftar elemen berisiko disusun ulang berbasis visual, dan pengujiannya harus berupa uji video terkontrol."
+        },
+        {
+          "pernyataan": "Kolam trafik bertingkat",
+          "sebelumnya": "Cerita 200 lalu 500 lalu 1.000 penonton sempat dipakai untuk menjelaskan jangkauan.",
+          "sekarang": "Ditandai dibantah karena tidak ada sumber primer. Istilah traffic pool di dokumen bocor merujuk pada eskalasi tinjauan manusia, bukan distribusi bertingkat."
+        },
+        {
+          "pernyataan": "Selisih waktu unggah 64 detik",
+          "sebelumnya": "Dua video yang diunggah berdekatan dianggap saling memakan jangkauan lewat sinyal repetisi.",
+          "sekarang": "Dibatalkan. Selisih 64 detik itu dari stempel ID video; waktu terbit resmi kedua video terpaut 6 jam. Sinyal repetisi masih perlu diuji dengan jarak terbit yang benar."
+        }
+      ],
+      "detail": [
+        {
+          "judul": "Sistem dioptimalkan untuk retensi, bukan jumlah follower",
+          "isi": "Tujuan yang dinyatakan di dokumen internal TikTok: nilai pengguna termasuk nilai jangka panjang, nilai pencipta, dan nilai platform, diterjemahkan jadi metrik seperti retensi dan waktu tonton. Jumlah follower bukan faktor langsung dalam keputusan distribusi.",
+          "keyakinan": "kuat"
+        },
+        {
+          "judul": "Waktu tonton mengalahkan pilihan tidak tertarik",
+          "isi": "Laporan Komisi Eropa November 2026: algoritma memprioritaskan konten berdasarkan waktu tonton, di atas pilihan pengguna untuk melihat lebih sedikit konten tertentu. Menekan tombol tidak tertarik tidak otomatis mengurangi jenis konten itu bila kita tetap menontonnya lama.",
+          "keyakinan": "kuat"
+        },
+        {
+          "judul": "Kebiasaan menonton bisa terbentuk dalam sekitar 35 menit",
+          "isi": "Dokumen gugatan di Kentucky: sekitar 260 video atau lebih kurang 35 menit menonton sudah cukup untuk membentuk kebiasaan. Angka ini dari satu pihak dalam sengketa hukum, bukan pengukuran independen.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Repetisi dihukum oleh sistem",
+          "isi": "Dua sinyal negatif yang ada di dokumen internal: same_author_seen, karya dari pembuat yang sama muncul lagi dalam waktu dekat, dan same_tag_today, tag yang sama dipakai hari itu. Ini menjelaskan kenapa mengunggah banyak video mirip berdekatan bisa saling memakan jangkauan.",
+          "keyakinan": "kuat"
+        },
+        {
+          "judul": "Dibantah: kolam trafik bertingkat 200 jadi 500 jadi 1.000",
+          "isi": "Folklor yang beredar di komunitas: video diuji ke 200 orang, kalau lolos naik ke 500, lalu 1.000, dan seterusnya. Tidak ditemukan sumber primer soal sistem bertingkat seperti itu. Mekanisme yang benar lebih membosankan: satu sistem prediksi multi tujuan yang menilai setiap kandidat konten.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Belum terverifikasi: label konten AI tidak menekan distribusi",
+          "isi": "Pernyataan pejabat TikTok: label konten AI tidak dengan sendirinya menurunkan jangkauan. Belum ada pengujian independen yang membuktikannya, dan konten AI tetap bisa dikurangi dari For You lewat kontrol pengguna maupun kebijakan konten tidak orisinal.",
+          "keyakinan": "lemah"
+        }
+      ],
+      "sumber": [
+        {
+          "judul": "How TikTok recommends content",
+          "url": "https://www.tiktok.com/support/faq_detail?id=7655285288050104852",
+          "deskripsi": "Penjelasan resmi soal For You dan sinyal yang dipakai."
+        },
+        {
+          "judul": "TikTok Recommendation System",
+          "url": "https://www.tiktok.com/safety/en/transparency/tiktok-recommendation-system",
+          "deskripsi": "Gambaran sistem rekomendasi dan kontrol pengguna versi TikTok sendiri."
+        },
+        {
+          "judul": "For You Feed Standards",
+          "url": "https://www.tiktok.com/safety/en/policies-and-engagement/fyf-standards",
+          "deskripsi": "Aturan konten apa yang layak masuk For You."
+        },
+        {
+          "judul": "Creator Academy",
+          "url": "https://www.tiktok.com/creator-academy",
+          "deskripsi": "Materi resmi untuk pencipta, berguna untuk membandingkan klaim dan kenyataan."
+        },
+        {
+          "judul": "TikTok Algo 101 (dokumen internal)",
+          "deskripsi": "Dokumen internal soal tujuan optimisasi dan sinyal negatif seperti same_author_seen dan same_tag_today."
+        },
+        {
+          "judul": "Laporan Komisi Eropa tentang sistem rekomendasi (November 2026)",
+          "deskripsi": "Menemukan bahwa waktu tonton diprioritaskan di atas pilihan tidak tertarik pengguna."
+        },
+        {
+          "judul": "Dokumen gugatan Kentucky",
+          "deskripsi": "Sumber klaim 260 video atau sekitar 35 menit cukup membentuk kebiasaan. Pandangan satu pihak dalam sengketa."
+        },
+        {
+          "judul": "HLLM: Hierarchical Large Language Model untuk rekomendasi",
+          "url": "https://arxiv.org/abs/2409.12740",
+          "deskripsi": "Rekomendasi berbasis LLM, bertingkat: item dulu, lalu preferensi pengguna."
+        },
+        {
+          "judul": "LONGER: long-sequence modeling di sistem rekomendasi industri",
+          "url": "https://arxiv.org/abs/2505.04421",
+          "deskripsi": "Menangani riwayat perilaku yang sangat panjang, relevan untuk membahas habituation."
+        },
+        {
+          "judul": "Interest Clock: persepsi waktu di sistem rekomendasi streaming",
+          "url": "https://arxiv.org/abs/2404.19357",
+          "deskripsi": "Menambahkan dimensi waktu ke minat pengguna: minat berubah sepanjang hari."
+        },
+        {
+          "judul": "X-Rec Technical Report",
+          "url": "https://arxiv.org/abs/2609.29180",
+          "deskripsi": "Pengambilan kandidat konten secara generatif, arah riset retrieval terbaru."
+        },
+        {
+          "judul": "TikTok Growth Lab",
+          "url": "https://paimonchan.github.io/tiktok-algo/",
+          "deskripsi": "Lane praktis yang jalan paralel: audit akun, analitik, dan playbook jangkauan."
+        }
+      ]
+    }
+  ]
+}
