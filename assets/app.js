@@ -423,10 +423,10 @@
         '<div class="logbar-atas">' +
         '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari + "</b> hari tercatat, <b>" +
         (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>" +
-        '<div class="alatblok aksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
-        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
+        '<button type="button" class="alatbtn lipat" data-lipat="1" aria-expanded="false" aria-controls="logAlat">' +
+        "Ubah tampilan: " + esc(LABEL_KELOMPOK[MODE_LOG]) + ", " + esc(SARING_LOG) + "</button>" +
         "</div>" +
-        '<div class="logalat">' +
+        '<div class="logalat" id="logAlat">' +
         '<div class="alatblok"><span class="alatlabel">Rentang</span><div class="segment">' +
         ["hari", "minggu", "bulan"].map(function (m) {
           return '<button type="button" data-mode="' + m + '"' + (MODE_LOG === m ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(LABEL_KELOMPOK[m]) + "</button>";
@@ -435,6 +435,8 @@
         jenisAda.map(function (k) {
           return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(k) + "</button>";
         }).join("") + "</div></div>" +
+        '<div class="alatblok aksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
+        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
         "</div></div>";
 
       var isi = "";
@@ -475,7 +477,15 @@
       var b = ev.target.closest ? ev.target.closest("button") : null;
       if (!b) return;
       var mode = b.getAttribute("data-mode"), saring = b.getAttribute("data-saring"),
-          hal = b.getAttribute("data-hal"), buka = b.getAttribute("data-buka");
+          hal = b.getAttribute("data-hal"), buka = b.getAttribute("data-buka"), lipat = b.getAttribute("data-lipat");
+      if (lipat) {
+        var kotak = el.querySelector("#logAlat");
+        if (kotak) {
+          var terbuka = kotak.classList.toggle("buka");
+          b.setAttribute("aria-expanded", terbuka ? "true" : "false");
+        }
+        return;
+      }
       if (mode) { MODE_LOG = mode; halamanKe = 1; gambar(); }
       else if (saring) { SARING_LOG = saring; halamanKe = 1; gambar(); }
       else if (hal) { halamanKe = parseInt(hal, 10); gambar(); var g = el.querySelector(".grup"); if (g) g.scrollIntoView({ block: "start" }); }
