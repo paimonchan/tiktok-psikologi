@@ -112,9 +112,16 @@
         "</div>" +
         "<h3>" + esc(t.nama) + "</h3>" +
         '<p class="q">' + esc(t.pertanyaan) + "</p>";
-      if (!ringkas && t.fokus && t.fokus.length) o += "<ul>" + daftar(t.fokus) + "</ul>";
-      if (!ringkas && t.hasil) o += '<p class="quiet">' + esc(t.hasil) + "</p>";
-      if (!ringkas && t.deliverable) o += '<p class="deliv"><strong>Keluaran:</strong> ' + esc(t.deliverable) + "</p>";
+      if (!ringkas && t.fokus && t.fokus.length) {
+        if (t.status === "rencana") {
+          o += '<details class="rincian"><summary>Rincian tahap</summary><ul>' + daftar(t.fokus) + "</ul>" +
+            (t.deliverable ? '<p class="deliv"><strong>Keluaran:</strong> ' + esc(t.deliverable) + "</p>" : "") + "</details>";
+        } else {
+          o += "<ul>" + daftar(t.fokus) + "</ul>";
+          if (t.hasil) o += '<p class="quiet">' + esc(t.hasil) + "</p>";
+          if (t.deliverable) o += '<p class="deliv"><strong>Keluaran:</strong> ' + esc(t.deliverable) + "</p>";
+        }
+      }
       return o + "</div></li>";
     }).join("");
   }

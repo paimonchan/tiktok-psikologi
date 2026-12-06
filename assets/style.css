@@ -260,7 +260,10 @@ footer.foot { border-top: 1px solid var(--border-soft); margin-top: clamp(2.5rem
 .layout { display: grid; gap: clamp(1.2rem, 3vw, 2.4rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 960px) {
   .layout.with-rail { grid-template-columns: minmax(0, 1fr) 300px; }
-  .layout.with-rail > .rail { position: sticky; top: 78px; align-self: start; }
+  /* sidebar ada lebih dulu di DOM supaya di HP muncul tepat di bawah judul halaman;
+     di desktop urutannya dibalik supaya panel ada di kolom kanan */
+  .layout.with-rail > .content { order: 1; }
+  .layout.with-rail > .rail { order: 2; position: sticky; top: 78px; align-self: start; }
 }
 .rail .card + .card { margin-top: .8rem; }
 .rail h3 { margin-top: 0; font: 600 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); }
@@ -347,3 +350,11 @@ details.fold > .prose p:first-child { margin-top: 0; }
 .dayline b::after { content: ": "; }
 .loglist { margin-top: .3rem; }
 .rail .kv a { color: var(--secondary); }
+
+/* rincian tahap yang belum berjalan: terlipat, biar halaman rencana tidak jadi 10 layar */
+.rincian { margin-top: .5rem; }
+.rincian > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; min-height: 40px; font: 600 .76rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--secondary); }
+.rincian > summary::-webkit-details-marker { display: none; }
+.rincian > summary::after { content: "+"; margin-left: .35rem; color: var(--text-soft); }
+.rincian[open] > summary::after { content: "-"; }
+.rincian ul { margin: .2rem 0 .4rem; }
