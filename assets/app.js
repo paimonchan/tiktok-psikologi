@@ -16,6 +16,11 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  /* teks biasa: di-escape dulu, baru tanda bintang ganda diubah jadi penebalan,
+     supaya angka kunci bisa ditonjolkan tanpa HTML liar di dalam data. */
+  function teks(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
   function dua(n) { return (n < 10 ? "0" : "") + n; }
   function dariISO(iso) { var b = String(iso).split("-"); return new Date(+b[0], +b[1] - 1, +b[2]); }
   function tanggalPanjang(iso) { var d = dariISO(iso); return d.getDate() + " " + BULAN[d.getMonth() + 1] + " " + d.getFullYear(); }
@@ -113,10 +118,10 @@
         "</h3>" +
         beda.map(function (b) {
           return '<div class="bedaitem">' +
-            '<p class="bedapernyataan">' + esc(b.pernyataan) + "</p>" +
+            '<p class="bedapernyataan">' + teks(b.pernyataan) + "</p>" +
             '<div class="duaarah">' +
-            '<div class="arah"><b>Sebelumnya</b><p>' + esc(b.sebelumnya || "") + "</p></div>" +
-            '<div class="arah sesudah"><b>Sekarang</b><p>' + esc(b.sekarang || "") + "</p></div>" +
+            '<div class="arah"><b>Sebelumnya</b><p>' + teks(b.sebelumnya || "") + "</p></div>" +
+            '<div class="arah sesudah"><b>Sekarang</b><p>' + teks(b.sekarang || "") + "</p></div>" +
             "</div></div>";
         }).join("") + "</section>";
     }
@@ -146,7 +151,7 @@
 
       if (h.ringkasan && h.ringkasan.length) {
         o += '<section class="blok ringkasblok"><h3>Ringkasan</h3><ul class="ringkas">' +
-          h.ringkasan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
+          h.ringkasan.map(function (x) { return "<li>" + teks(x) + "</li>"; }).join("") + "</ul></section>";
       }
 
       if (h.detail && h.detail.length) {
@@ -155,7 +160,7 @@
             return '<article class="detailitem">' +
               '<div class="dhead"><h4>' + esc(it.judul) + "</h4>" +
               (it.keyakinan ? '<span class="keyakinan ' + esc(it.keyakinan) + '">' + esc(YAKIN[it.keyakinan] || it.keyakinan) + "</span>" : "") +
-              "</div><p>" + esc(it.isi) + "</p></article>";
+              "</div><p>" + teks(it.isi) + "</p></article>";
           }).join("") + "</div></section>";
       }
 
@@ -165,7 +170,7 @@
             return "<li>" + (s.url
               ? '<a href="' + esc(s.url) + '" rel="noopener">' + esc(s.judul) + "</a>"
               : "<b>" + esc(s.judul) + "</b>") +
-              (s.deskripsi ? '<span class="sdesc">' + esc(s.deskripsi) + "</span>" : "") + "</li>";
+              (s.deskripsi ? '<span class="sdesc">' + teks(s.deskripsi) + "</span>" : "") + "</li>";
           }).join("") + "</ul></section>";
       }
 
