@@ -167,7 +167,9 @@ h1 {
 .arah { border-left: 2px solid var(--border); padding-left: 1rem; }
 .arah.sesudah { border-left-color: var(--ok); }
 .arah b { display: block; font-size: var(--fs-small); color: var(--ink-soft); }
-.arah p { margin: .2rem 0 0; font-size: .9375rem; }
+.arah p { margin: .2rem 0 0; font-size: .9375rem; color: var(--ink-soft); }
+/* yang berlaku sekarang lebih ditonjolkan daripada keadaan sebelumnya */
+.arah.sesudah p { font-size: 1rem; color: var(--ink); }
 @media (min-width: 720px) { .duaarah { grid-template-columns: 1fr 1fr; } }
 
 /* detail */
