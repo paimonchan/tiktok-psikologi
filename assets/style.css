@@ -322,3 +322,17 @@ details.fold > .prose p:first-child { margin-top: 0; }
 .ubah p { margin: 0 0 .35rem; }
 .ubah p:last-child { margin-bottom: 0; }
 .ubah b { color: var(--text); }
+
+/* catatan ringkas di beranda: satu baris per catatan */
+.logringkas { list-style: none; margin: .4rem 0 0; padding: 0; }
+.logringkas li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .1rem .8rem; align-items: baseline; padding: .6rem 0; border-top: 1px solid var(--border-soft); }
+.logringkas li:first-child { border-top: 0; }
+.logringkas time { font: 500 .78rem/1.5 var(--mono); color: var(--text-soft); }
+.logringkas .ljudul { font-weight: 600; }
+.logringkas .ljenis { font: 600 .7rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-soft); }
+.logringkas .ljenis.berjalan, .logringkas .ljenis.sebagian { color: var(--warn); }
+.logringkas .ljenis.kuat { color: var(--ok); }
+@media (max-width: 640px) {
+  .logringkas li { grid-template-columns: minmax(0, 1fr) auto; padding: .7rem 0; }
+  .logringkas time { grid-column: 1 / -1; }
+}

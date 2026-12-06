@@ -198,9 +198,19 @@
     }
     return o + "</article>";
   }
-  function renderLog(el, d, batas) {
+  function renderLog(el, d, batas, ringkas) {
     var arr = (d && d.catatan ? d.catatan : []).slice(0, batas || 999);
     if (!arr.length) { el.innerHTML = '<p class="quiet">Belum ada catatan.</p>'; return; }
+    if (ringkas) {
+      /* versi beranda: satu baris per catatan, rinciannya di halaman Timeline */
+      el.innerHTML = '<ul class="logringkas">' + arr.map(function (e) {
+        var kls = KELAS_JENIS[e.jenis] || "netral";
+        return '<li><time datetime="' + esc(e.tanggal) + '">' + esc(tanggalPanjang(e.tanggal)) + "</time>" +
+          '<span class="ljudul">' + esc(e.judul) + "</span>" +
+          '<span class="ljenis ' + esc(kls) + '">' + esc(e.jenis) + "</span></li>";
+      }).join("") + "</ul>";
+      return;
+    }
     if (el.getAttribute("data-aturan") !== "off" && d.aturan) {
       el.innerHTML = '<p class="quiet">' + esc(d.aturan) + "</p>";
     }
@@ -260,7 +270,7 @@
     if (elLog || elLogRingkas) {
       ambil((document.body.getAttribute("data-base") || "") + "data/log.json").then(function (d) {
         if (elLog) renderLog(elLog, d);
-        if (elLogRingkas) renderLog(elLogRingkas, d, 3);
+        if (elLogRingkas) renderLog(elLogRingkas, d, 3, true);
       }).catch(function () { gagal(elLog || elLogRingkas, "catatan"); });
     }
   });
