@@ -420,8 +420,12 @@
       var jenisAda = ["semua"].concat(Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; }));
 
       var alat = '<div class="logbar">' +
+        '<div class="logbar-atas">' +
         '<p class="logstat"><b>' + semua.length + "</b> catatan, <b>" + jmlHari + "</b> hari tercatat, <b>" +
         (hitung["perubahan pikiran"] || 0) + "</b> perubahan pikiran</p>" +
+        '<div class="alatblok aksi"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
+        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
+        "</div>" +
         '<div class="logalat">' +
         '<div class="alatblok"><span class="alatlabel">Rentang</span><div class="segment">' +
         ["hari", "minggu", "bulan"].map(function (m) {
@@ -431,8 +435,6 @@
         jenisAda.map(function (k) {
           return '<button type="button" data-saring="' + esc(k) + '"' + (SARING_LOG === k ? ' class="aktif" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(k) + "</button>";
         }).join("") + "</div></div>" +
-        '<div class="alatblok"><button type="button" class="alatbtn" data-buka="1">Buka semua</button>' +
-        '<button type="button" class="alatbtn" data-buka="0">Tutup semua</button></div>' +
         "</div></div>";
 
       var isi = "";
