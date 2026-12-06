@@ -86,6 +86,17 @@
     if (info) {
       info.textContent = "Terakhir dicatat " + tanggalPanjang(daftar[0].tanggal) + ", " + daftar.length + " hari tersimpan.";
     }
+    var petunjuk = document.getElementById("petunjukInfo");
+    if (petunjuk) {
+      var jmlDetail = 0, jmlSumber = 0, jmlBeda = 0;
+      daftar.forEach(function (h) {
+        jmlDetail += (h.detail || []).length;
+        jmlSumber += (h.sumber || []).length;
+        jmlBeda += (h.beda || []).length;
+      });
+      petunjuk.textContent = daftar.length + " hari tersimpan, " + jmlDetail + " detail, " + jmlSumber +
+        " sumber, " + jmlBeda + " perubahan tercatat.";
+    }
 
     /* beda dari hari sebelumnya: blok paling atas kalau ada beda,
        cukup satu baris kalau tidak ada, dan tidak apa-apa kalau hari itu

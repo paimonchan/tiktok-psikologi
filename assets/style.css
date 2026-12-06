@@ -149,6 +149,16 @@ h1 {
   .pilihkolom { position: sticky; top: 0; z-index: 30; background: var(--bg); margin: 0 -1.2rem; padding: .5rem 1.2rem .2rem; border-bottom: 1px solid var(--border); }
 }
 
+/* petunjuk di kolom kiri */
+.petunjuk { margin-top: 1.5rem; padding-top: 1.3rem; border-top: 1px solid var(--border); }
+.petunjukjudul { font: 600 var(--fs-small)/1.5 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 .5rem; }
+.petunjuklist { list-style: none; margin: 0; padding: 0; }
+.petunjuklist li { padding: .5rem 0; border-top: 1px solid var(--border-soft); font-size: var(--fs-small); line-height: 1.6; color: var(--ink-soft); }
+.petunjuklist li:first-child { border-top: 0; }
+.petunjuklist b { color: var(--ink); font-weight: 600; }
+.petunjukinfo { font-size: var(--fs-small); color: var(--ink-soft); margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid var(--border-soft); }
+@media (max-width: 959px) { .petunjuk { display: none; } }
+
 /* ---------- halaman satu hari ---------- */
 .hari {
   background: var(--surface);
@@ -201,7 +211,7 @@ h1 {
 .bedapernyataan { font-weight: 600; margin: 0 0 .6rem; max-width: var(--measure); }
 .duaarah { display: grid; gap: .9rem; grid-template-columns: 1fr; }
 .arah { border-left: 2px solid var(--border); padding-left: 1rem; }
-.arah.sesudah { border-left-color: var(--ok); }
+.arah.sesudah { border-left-color: var(--ok); background: color-mix(in srgb, var(--ok-soft) 55%, transparent); border-radius: 0 8px 8px 0; padding: .6rem 1rem .7rem .9rem; padding-left: 1rem; }
 .arah b { display: block; font: 600 .8125rem/1.5 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
 .arah p { margin: .2rem 0 0; font-size: .9375rem; color: var(--ink-soft); }
 /* yang berlaku sekarang lebih ditonjolkan daripada keadaan sebelumnya */
