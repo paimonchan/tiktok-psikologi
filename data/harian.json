@@ -3,6 +3,112 @@
   "cara_menambah": "Tambah satu objek ke daftar hari dengan tanggal ISO. Field ringkasan untuk poin singkat, detail untuk uraian, beda untuk menandai hal yang berbeda dari hari sebelumnya, sumber untuk daftar rujukan hari itu.",
   "hari": [
     {
+      "tanggal": "2026-12-12",
+      "judul": "Uji klaim hook tiga detik pertama",
+      "ringkasan": [
+        "Hook bukan sinyal tersendiri di sistem. Yang ditimbang adalah apakah video ditonton habis atau dilewati, jadi detik-detik awal berpengaruh lewat waktu tonton, bukan sebagai ambang resmi.",
+        "Terukur di 2.881 video: kualitas hook berhubungan lemah dengan jangkauan, sekitar 3 poin persentil antara hook terkuat dan terlemah. Yang lebih merugikan justru video yang terlihat seperti iklan.",
+        "Angka populer soal tiga detik pertama tidak punya sumber resmi, atau berasal dari riset iklan berbayar."
+      ],
+      "beda_judul": "Berbeda dari klaim yang beredar",
+      "beda": [
+        {
+          "pernyataan": "Tiga detik pertama sebagai ambang resmi",
+          "sebelumnya": "Klaim yang beredar: video yang dilewati di 1,5 sampai 3 detik pertama tidak akan ditampilkan lagi, dan ada ambang persentase penonton tiga detik pertama yang harus dilampaui.",
+          "sekarang": "Tidak ada ambang seperti itu di halaman resmi TikTok. Yang tertulis: sistem menimbang interaksi pengguna, termasuk **ditonton habis atau dilewati**, dan bobot tiap faktor bisa berubah dari waktu ke waktu."
+        },
+        {
+          "pernyataan": "Seberapa besar hook menentukan",
+          "sebelumnya": "Klaim yang beredar: hook menentukan segalanya, sampai muncul angka **74%** keberhasilan ditentukan sepuluh detik pertama.",
+          "sekarang": "Terukur di **2.881 video**: kualitas hook berhubungan lemah dengan jangkauan, **+0,04** pada skala -1 sampai 1. Video yang terlihat seperti iklan justru paling merugikan, **-0,10**."
+        }
+      ],
+      "detail": [
+        {
+          "judul": "Hook tidak ditimbang sebagai sinyal tersendiri",
+          "isi": "Halaman bantuan resmi TikTok menyebut tiga kelompok faktor: interaksi pengguna, informasi konten, dan informasi pengguna. Interaksi pengguna mencakup konten yang ditonton habis atau dilewati. Tidak ada satu pun halaman resmi yang menyebut detik-detik awal sebagai kriteria terpisah. Artinya hook bekerja lewat jalur yang sama dengan waktu tonton: penonton yang kabur di detik kedua tidak akan pernah menyumbang waktu tonton, dan itu sebabnya bagian awal berat.",
+          "keyakinan": "kuat"
+        },
+        {
+          "judul": "Efek hook terukur, tapi kecil",
+          "isi": "Satu studi menaruh model AI menonton **2.881 video** publik dari 119 kreator, lalu membandingkan tiap video dengan video lain di akun yang sama. Kekuatan hook berhubungan positif tapi lemah dengan jumlah views, **+0,04** dengan nilai p 0,03. Video dengan skor hook pada seperempat teratas berada di persentil 50,4, sedangkan seperempat terbawah di 47,1. Jaraknya sekitar tiga poin persentil. Karena ini satu vendor, satu kali jalan, dan mereka sendiri menyebut batasnya, statusnya baru sebagian.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Sebagian besar sesi berhenti sebelum seperlima durasi",
+          "isi": "Studi pengukuran dengan **100 video dan 50 penonton** menemukan sekitar **70% sesi berhenti sebelum mencapai 20% durasi video**. Paper lain mendeskripsikan perilaku yang sama dari sisi lain: penonton tidak memutuskan sekali di awal, tapi mengambil keputusan kecil lanjut atau tidak di batas tiap segmen. Ini menjelaskan kenapa detik awal terasa menentukan, tanpa perlu ambang resmi apa pun.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Terlihat seperti iklan lebih merugikan daripada hook lemah",
+          "isi": "Di studi yang sama, sinyal paling merugikan bukan hook lemah, melainkan video yang dinilai terlihat seperti iklan, **-0,10**, disusul video yang hanya mengandalkan musik, -0,08. Video yang ada orangnya berbicara sedikit lebih baik, +0,07. Untuk konteks akun ini, kesimpulannya: yang harus dijaga lebih dulu adalah supaya video tidak terbaca sebagai iklan, sebelum mengurus tiga detik pertama.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Wajah di tiga detik pertama tidak menunjukkan beda",
+          "isi": "Video yang membuka dengan wajah berada di persentil 49,9 dan yang tidak di 49,8. Praktis tidak ada bedanya. Ini bertentangan dengan saran umum yang menyarankan tampil di frame sejak detik pertama, dan sejalan dengan temuan lama di akun ini bahwa pemicu penandaan justru unsur visual, bukan wajah.",
+          "keyakinan": "sebagian"
+        },
+        {
+          "judul": "Angka yang beredar, dan asalnya",
+          "isi": "Klaim **47%** nilai video ditentukan tiga detik pertama dan **74%** dalam sepuluh detik berasal dari riset Meta dan Nielsen tahun 2016 tentang iklan berbayar, dan yang diukur adalah ingatan penonton, bukan jangkauan. Klaim **63%** video dengan click-through tertinggi menyebut pesan utama di tiga detik pertama berasal dari panduan TikTok for Business untuk iklan lelang. Keduanya soal iklan, bukan konten organik. Angka itu sering dipakai untuk menjelaskan jangkauan organik, dan itu melenceng.",
+          "keyakinan": "kuat"
+        },
+        {
+          "judul": "Semua yang bisa diatur kreator menjelaskan sekitar 1%",
+          "isi": "Studi **3,2 juta video** dari 49.357 kreator memperkirakan sepuluh hal yang bisa dikendalikan kreator, termasuk panjang video, caption, dan jam unggah, bersama-sama menjelaskan sekitar **1%** variasi antar video satu kreator yang sama. Sisanya ada di perilaku penonton yang tidak bisa dilihat dari luar. Ini penahan penting: efek hook yang kecil itu nyata, tapi jangan dijadikan taruhan utama.",
+          "keyakinan": "sebagian"
+        }
+      ],
+      "sumber": [
+        {
+          "judul": "How TikTok recommends content (halaman bantuan resmi)",
+          "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
+          "deskripsi": "Faktor yang disebut TikTok: interaksi pengguna termasuk ditonton habis atau dilewati, informasi konten, dan informasi pengguna. Bobot tiap faktor bisa berubah."
+        },
+        {
+          "judul": "How TikTok recommends videos #ForYou (Newsroom, 18 Juni 2020)",
+          "url": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
+          "deskripsi": "Sumber kalimat yang sering dikutip: menonton video panjang sampai habis adalah indikator kuat, dan jumlah follower bukan faktor langsung."
+        },
+        {
+          "judul": "Do TikTok hooks predict views? (retina.dev, 9 November 2026)",
+          "url": "https://retina.dev/log/do-tiktok-hooks-predict-views",
+          "deskripsi": "Model AI menonton 2.881 video publik dari 119 kreator, membandingkan tiap video dengan video lain milik kreator yang sama. Ada tabel lengkap dan catatan keterbatasannya."
+        },
+        {
+          "judul": "Short-Form Video Viewing Behavior Analysis (arxiv 2603.22663)",
+          "url": "https://arxiv.org/html/2603.22663v1",
+          "deskripsi": "Studi pengukuran 100 video dengan 50 penonton: sekitar 70% sesi berhenti sebelum 20% durasi."
+        },
+        {
+          "judul": "Generate the browsing process for short-video recommendation (arxiv 2504.08771)",
+          "url": "https://arxiv.org/html/2504.08771v2",
+          "deskripsi": "Penonton mengambil keputusan kecil lanjut atau tidak di batas tiap segmen, dan waktu tonton adalah hasil dari rangkaian keputusan itu."
+        },
+        {
+          "judul": "How the TikTok algorithm works in 2026 (virev, Oktober 2026)",
+          "url": "https://virev.ai/blog/tiktok-algorithm",
+          "deskripsi": "3.219.734 video dari 49.357 kreator: faktor yang bisa diatur kreator menjelaskan sekitar 1% variasi antar video satu kreator. Tabel agregatnya dibuka bebas."
+        },
+        {
+          "judul": "TikTok Hook: why the first 3 seconds matter (takipox)",
+          "url": "https://takipox.com/en/blog/tiktok-hook-first-3-seconds-why-it-matters",
+          "deskripsi": "Menelusuri halaman resmi satu per satu: ambang 1,5 detik dan ambang persentase tiga detik pertama tidak ditemukan di halaman mana pun yang diperiksa."
+        },
+        {
+          "judul": "Hooks for Reels and TikTok (whattoupload)",
+          "url": "https://www.whattoupload.com/blog/hooks-for-reels-and-tiktok",
+          "deskripsi": "Menjelaskan asal angka 47%, 74%, dan 63%: semuanya dari konteks iklan berbayar, bukan jangkauan organik."
+        },
+        {
+          "judul": "Creator Academy: recommendation system intro (TikTok)",
+          "url": "https://www.tiktok.com/creator-academy/article/guidelines-recommendation-system-intro",
+          "deskripsi": "Panduan resmi untuk kreator: waktu tonton yang lebih panjang menandakan konten yang menarik, dan disarankan memangkas bagian yang lambat."
+        }
+      ]
+    },
+    {
       "tanggal": "2026-12-06",
       "judul": "Rumah riset dibuka",
       "ringkasan": [
