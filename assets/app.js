@@ -138,7 +138,7 @@
       var o = "";
 
       var fakta = [];
-      if ((h.beda || []).length) fakta.push((h.beda || []).length + " perubahan dari hari sebelumnya");
+      if ((h.beda || []).length) fakta.push((h.beda || []).length + (h.beda_judul ? " perubahan tercatat" : " perubahan dari hari sebelumnya"));
       if ((h.detail || []).length) fakta.push((h.detail || []).length + " detail");
       if ((h.sumber || []).length) fakta.push((h.sumber || []).length + " sumber");
 
