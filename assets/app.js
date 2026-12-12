@@ -113,8 +113,10 @@
         return '<p class="sejalan">Tidak ada yang berbeda dari hari sebelumnya, ' +
           esc(tanggalPanjang(sebelum.tanggal)) + ".</p>";
       }
+      var judulBeda = h.beda_judul ||
+        (sebelum ? "Berbeda dari hari sebelumnya, " + tanggalPanjang(sebelum.tanggal) : "Berbeda dari catatan sebelumnya");
       return '<section class="blok beda"><h3 class="bedahead">' +
-        esc(sebelum ? "Berbeda dari hari sebelumnya, " + tanggalPanjang(sebelum.tanggal) : "Berbeda dari catatan sebelumnya") +
+        esc(judulBeda) +
         "</h3>" +
         beda.map(function (b) {
           return '<div class="bedaitem">' +
